@@ -1,0 +1,69 @@
+import React, { useEffect, useState } from 'react'
+import emekhaqqi from '../../assets/telimler/emekhaqqi.png'
+import { Button } from "@/components/ui/button"
+import { PiUsersThree } from "react-icons/pi";
+import {
+    Card,
+    CardAction,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card"
+import { Calendar, ChevronRight, Clock } from 'lucide-react'
+import { getFeaturedTrainings, getTrainings } from '@/api/trainings'
+import { getFeaturedBlogs } from '@/api/blogs';
+import type { Blogs } from '@/data/blogs';
+function TestimonialsSection() {
+    const [dataset, setData] = useState<Blogs[] | null>(null)
+    useEffect(() => {
+        getFeaturedBlogs().then(setData)
+    }, [])
+    return (
+        <div className='w-[80%] mx-auto mt-10 flex flex-col '>
+
+            <div className='w-full flex items-center justify-between p-2 mb-10 mt-3'>
+                <h1 className='text-4xl text-gray-800 font-bold'>Tövsiyələrimiz </h1>
+               <button className='bg-gradient-to-br from-blue-800 to-green-700 py-4 px-8 flex shadow-xl shadow-[1px_1px_4px_#3A6F43]  items-center justify-center text-[15px] font-bold text-white gap-3 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-2xl' >
+                    <span>Bütün tövsiyələr</span>
+                </button>
+            </div>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7'>
+                {
+                    dataset && dataset.map((data) => (
+                        <Card key={data.id} className="relative h-[480px] mx-auto w-full max-w-sm pt-0 border-t-0 border-[rgba(241,241,241,0.2)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
+                            {/* <div className="absolute inset-0 z-30 aspect-video bg-black/15 group-hover:scale-105 transition-transform duration-1000" /> */}
+                            <img
+                                src={data.image}
+                                alt="Event cover"
+
+                                className="relative w-[391px] h-[256px] z-20 aspect-video w-full object-cover  dark:brightness-40 group-hover:scale-105 transition-transform duration-1000"
+                            />
+                            <CardHeader className='h-[40%] p-4 flex gap-3 flex-col'>
+                                <CardTitle>
+                                    <h1 className='text-xl h-auto w-[80%] overflow-hidden group-hover:text-blue-700 duration-800 line-clamp-2'>{data.title}</h1>
+                                </CardTitle>
+                                <CardDescription>
+                                    <p className='line-clamp-2'>{data.description}</p>
+                                </CardDescription>
+                                <div className='flex justify-between w-full'>
+                                    <div className='flex items-center my-3 text-black/60 text-[14px]'>
+                                        <Calendar size={15} /><span className='mr-7 ml-1'>2026 M03 23</span>
+                                        <Clock size={19} className='mr-2' /> <span >10 dəqiqə oxu</span>
+                                    </div>
+                                    <button className='py-2 px-3 flex items-center mt-auto justify-center text-sm text-black/70 gap-2 shadow rounded-lg border cursor-pointer hover:bg-blue-600 hover:text-white'>
+                                        <span>Oxu </span><ChevronRight size={18} />
+                                    </button>
+                                </div>
+                            </CardHeader>
+
+                        </Card>
+                    ))
+                }
+
+            </div>
+        </div>
+    )
+}
+
+export default TestimonialsSection
