@@ -3,6 +3,11 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from '../components/layout/Layout'
 import Home from '../pages/Home'
 import About from '../pages/About'
+import Trainings from '@/pages/Trainings'
+import Trainers from '@/pages/Trainers'
+import Students from '@/pages/Students'
+import Contact from '@/pages/Contact'
+import Blog from '@/pages/Blog'
 
 function AppRoutes() {
     return (
@@ -10,7 +15,12 @@ function AppRoutes() {
             <Layout>
                 <Routes>
                     <Route path='/' element={<Home />} />
-                    <Route path='/about' element={<About />} />
+                    <Route path='/Haqqımızda' element={<About />} />
+                    <Route path='/Təlimlər' element={<Trainings />} />
+                    <Route path='/Təlimçilər' element={<Trainers />} />
+                    <Route path='/Tələbələr' element={<Students />} />
+                    <Route path='/Bloglar' element={<Blog />} />
+                    <Route path='/Əlaqə' element={<Contact />} />
                 </Routes>
             </Layout>
         </div>

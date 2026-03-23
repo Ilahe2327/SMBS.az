@@ -10,7 +10,7 @@ import { FaFacebookF } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa";
 const Footer = () => {
   return (
-    <footer className="w-full h-auto pt-10 border-t mt-30" >
+    <footer className="w-full h-auto pt-10 border-t" >
       <div className='container mx-auto py-12 px-4 grid place-items-center sm:place-items-start text-center sm:text-left grid-cols-1 sm:grid-cols-2 lg:grid-cols-10 gap-8'>
 
         <div className='lg:col-span-3 col-span-1 place-content-center place-items-center'>

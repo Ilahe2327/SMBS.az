@@ -53,4 +53,31 @@ export const trainers: Trainers[] = [
         modules: [],
         videoUrl: ''
     },
+    {
+        id: 5,
+        image: '/src/assets/telimciler/Nazrin_Mahmudova.png',
+        name: 'Nəzrin Mahmudova',
+        position: 'Təlimçi',
+        description: "Firəngiz Əliyeva insan resursları və əmək haqqı sahəsində 60-dan çox şirkətə işə qəbul, əməkhaqqı, sosial sığorta və statistika hesabatları üzrə HR xidmətləri təqdim etmiş təcrübəli mütəxəssisdir.ƏMAS, İSB, e-gov.az və digər sistemlərdə sərbəst işləyir, 'Sensible' HR proqram təminatının hazırlanmasında iştirak etmişdir.Məsuliyyətli və həllyönümlü yanaşması ilə fərqlənir.",
+        modules: [],
+        videoUrl: ''
+    },
+    {
+        id: 6,
+        image: '/src/assets/telimciler/Sara_Aslanova.png',
+        name: 'Sara Aslanova',
+        position: 'Təlimçi',
+        description: "Firəngiz Əliyeva insan resursları və əmək haqqı sahəsində 60-dan çox şirkətə işə qəbul, əməkhaqqı, sosial sığorta və statistika hesabatları üzrə HR xidmətləri təqdim etmiş təcrübəli mütəxəssisdir.ƏMAS, İSB, e-gov.az və digər sistemlərdə sərbəst işləyir, 'Sensible' HR proqram təminatının hazırlanmasında iştirak etmişdir.Məsuliyyətli və həllyönümlü yanaşması ilə fərqlənir.",
+        modules: [],
+        videoUrl: ''
+    },
+    {
+        id: 7,
+        image: '/src/assets/telimciler/Terlan_Dadaszade.png',
+        name: 'Tərlan Dadaşzadə',
+        position: 'Təlimçi',
+        description: "Firəngiz Əliyeva insan resursları və əmək haqqı sahəsində 60-dan çox şirkətə işə qəbul, əməkhaqqı, sosial sığorta və statistika hesabatları üzrə HR xidmətləri təqdim etmiş təcrübəli mütəxəssisdir.ƏMAS, İSB, e-gov.az və digər sistemlərdə sərbəst işləyir, 'Sensible' HR proqram təminatının hazırlanmasında iştirak etmişdir.Məsuliyyətli və həllyönümlü yanaşması ilə fərqlənir.",
+        modules: [],
+        videoUrl: ''
+    },
 ]

@@ -36,7 +36,7 @@ export const trainings: Training[] = [
     {
         id: 2,
         image: '/src/assets/telimler/vergi.png',
-        title: "Vergi uçotu (Vergi Məcəlləsi)",
+        title: "Vergi bəyannamələri təlimi",
         description: "Vergi uçotu üzrə ixtisaslaşmaq istəyənlər üçün",
         duration: "2 ay",
         groupSize: "3-8 nəfər",
@@ -67,14 +67,14 @@ export const trainings: Training[] = [
     },
     {
         id: 4,
-        image: '/src/assets/telimler/emekhaqqi.png',
-        title: "Əmək haqqı (Payroll) təlimi",
-        description: "Əmək haqqı üzrə ixtisaslaşmaq istəyənlər üçün",
-        duration: "1 ay",
+        image: '/src/assets/telimler/kadrkarguzar.png',
+        title: "Kadr kargüzarı və əmək haqqı təlimi",
+        description: "İnsan resursları və əmək haqqı sahəsində inkişaf üçün",
+        duration: "2 ay",
         groupSize: "3-8 nəfər",
         language: "Azərbaycan",
         address: "Aynalı Plaza",
-        jobOpportunity: "80+ bal – iş imkanı",
+        jobOpportunity: "90 bal yığanlar iş intervyusuna dəvət",
         schedule: "Əyani, həftədə 2 dəfə, 19:00-21:00",
         topics: "Əmək haqqı tənzimləmələri, gəlir vergisi, sosial sığorta, icbari tibbi sığorta",
         category: "Əməkhaqqı təlimləri",
@@ -83,7 +83,7 @@ export const trainings: Training[] = [
     },
     {
         id: 5,
-        image: '/src/assets/telimler/vergi.png',
+        image: '/src/assets/telimler/vergiucot.png',
         title: "Vergi uçotu (Vergi Məcəlləsi)",
         description: "Vergi uçotu üzrə ixtisaslaşmaq istəyənlər üçün",
         duration: "2 ay",
@@ -97,20 +97,4 @@ export const trainings: Training[] = [
         format: "Əyani",
         price: 350
     },
-    {
-        id: 6,
-        image: '/src/assets/telimler/muhasib.png',
-        title: "İnsan Resursları (HR) və əməkhaqqı",
-        description: "HR sahəsində karyera qurmaq istəyənlər üçün",
-        duration: "3 ay",
-        groupSize: "3-8 nəfər",
-        language: "Azərbaycan",
-        address: "Aynalı Plaza",
-        jobOpportunity: "80+ bal – iş imkanı",
-        schedule: "Onlayn, həftədə 2 dəfə, 19:00-21:00",
-        topics: "İşə qəbul, əmək müqaviləsi, əmək haqqı hesablanması",
-        category: "HR",
-        format: "Onlayn",
-        price: 450
-    }
 ]

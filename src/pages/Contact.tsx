@@ -1,8 +1,16 @@
+import Breadcrumb from '@/components/ui/breadcrumb'
 import React from 'react'
 
 function Contact() {
     return (
-        <div>Contact</div>
+        <div className='w-[80%] mx-auto mt-15'>
+            <div>
+                <Breadcrumb />
+            </div>
+            <div>
+
+            </div>
+        </div>
     )
 }
 
