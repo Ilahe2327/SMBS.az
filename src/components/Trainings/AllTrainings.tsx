@@ -12,7 +12,7 @@ function AllTrainings() {
         getTrainings().then(setData)
     }, [])
     return (
-        <div className=' w-[80%] mx-auto '>
+        <div className='w-[100%] max-w-[1280px] px-7 mx-auto '>
             <div>
                 <div className='w-full flex items-center justify-center p-2 mb-10 mt-3'>
                     <h1 className='text-4xl text-gray-800 font-bold'>Təlimlər</h1>

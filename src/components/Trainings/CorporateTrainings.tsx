@@ -2,14 +2,13 @@ import React from 'react'
 
 function CorporateTrainings() {
     return (
-        <div className='w-[80%] mx-auto'>
-
+        <div className='w-[100%] max-w-[1280px] px-7 mx-auto'>
             <div className='flex flex-col bg-white/90 w-full p-7 my-15 shadow-2xl items-center rounded-3xl'>
                 <div className='flex flex-col gap-4 mt-4 items-center justify-center'>
-                    <h1 className='text-3xl font-semibold text-gray-800'>Korporativ təlimlərimiz </h1>
-                    <p className='text-lg text-gray-500 w-full mx-auto text-center'>Şirkətinizin ehtiyaclarına uyğun xüsusi hazırlanmış təlim proqramları</p>
+                    <h1 className='text-2xl lg:text-3xl font-semibold text-gray-800'>Korporativ təlimlərimiz </h1>
+                    <p className='text-md lg:text-lg text-gray-500 w-full mx-auto text-center'>Şirkətinizin ehtiyaclarına uyğun xüsusi hazırlanmış təlim proqramları</p>
                 </div>
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-5 mt-10 px-10'>
+                <div className='grid grid-cols-1 lg:grid-cols-2 gap-5 mt-10 px-10'>
                     <div className='gap-3 grid grid-cols-9 '>
                         <div className='col-span-1 justify-center items-center'>
                             <div className='p-3.5 bg-gradient-to-br from-blue-800 to-blue-500 rounded-full text-white text-center font-extrabold shadow-2xl'>1</div>

@@ -8,7 +8,7 @@ import Breadcrumb from '../ui/Breadcrumb';
 function AboutMainSection() {
 
     return (
-        <div className='w-[100%] max-w-[1280px] px-7 mx-auto overflow-x-hidden lg:overflow-visible'>
+        <div className='w-[100%] max-w-[1280px] px-6 mx-auto overflow-x-hidden lg:overflow-visible'>
             <div className='pt-15'>
                 <Breadcrumb />
             </div>
