@@ -4,11 +4,11 @@ import { FcLock } from "react-icons/fc";
 import { FcPlanner } from "react-icons/fc";
 function OurPolicies() {
     return (
-        <div className='w-[80%] mx-auto pb-30'>
-            <div className='text-center text-4xl font-bold mt-35  text-black/90'>
+        <div className='w-[100%] max-w-[1280px] px-6 mx-auto pb-30'>
+            <div className='text-center text-2xl md:text-4xl font-bold mt-35  text-black/90'>
                 <h1>Siyasətlərimiz</h1>
             </div>
-            <div className='w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10 mt-15'>
+            <div className='w-full grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-10 mt-15'>
                 <div className='flex flex-col gap-4 bg-[#F9FAFB] shadow-xl p-8 rounded-3xl hover:scale-105 transition-all duration-500 hover:shadow-2xl'>
                     <div className='flex flex-col gap-7 items-start justify-center'>
                         <div className='bg-gradient-to-br from-purple-400 to-pink-500  p-4 text-2xl  rounded-xl'>

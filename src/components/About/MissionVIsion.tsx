@@ -3,11 +3,11 @@ import { SlEnergy } from "react-icons/sl";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 function MissionVIsion() {
     return (
-        <div className='w-[80%] mx-auto'>
-            <div className='text-center text-4xl font-bold mt-35  text-black/90'>
+        <div className='w-[100%] max-w-[1280px] px-6 mx-auto'>
+            <div className='text-center text-2xl md:text-4xl font-bold mt-35  text-black/90'>
                 <h1>Missiya və Vizyon</h1>
             </div>
-            <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-10 mt-15'>
+            <div className='w-full grid grid-cols-1 lg:grid-cols-2 gap-10 mt-15'>
                 <div className='flex flex-col gap-7 bg-[#F1F5FE] shadow-2xl p-15 rounded-3xl'>
                     <div className='flex gap-8 items-center justify-start'>
                         <div className='bg-gradient-to-r from-blue-800 to-blue-400  p-4  rounded-xl'>

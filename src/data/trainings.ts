@@ -7,11 +7,15 @@ export interface Training {
     groupSize: string
     language: string
     address: string
-    jobOpportunity: string
+    jobOpportunity?: string
+    sertifikat?: string
     schedule: string
     topics: string
     category: string
     format: string
+    teacher?: string
+    nameTitle?: string
+    tecrube?:string
     price: number
 }
 
@@ -29,7 +33,7 @@ export const trainings: Training[] = [
         jobOpportunity: "80+ bal – iş imkanı",
         schedule: "Əyani, həftədə 2 dəfə, 19:00-21:00",
         topics: "Əmək haqqı tənzimləmələri, gəlir vergisi, sosial sığorta, icbari tibbi sığorta",
-        category: "Əməkhaqqı təlimləri",
+        category: "Qısa müddət",
         format: "Əyani",
         price: 200
     },
@@ -42,11 +46,14 @@ export const trainings: Training[] = [
         groupSize: "3-8 nəfər",
         language: "Azərbaycan",
         address: "Aynalı Plaza",
-        jobOpportunity: "80+ bal – iş imkanı",
+        sertifikat: "69 bal – iştirak, 70–89 bal – nailiyyət, 90+ – mükəmməlik",
         schedule: "Əyani, həftədə 2 dəfə, 19:00-21:00",
         topics: "Vergi növləri, bəyannamələr, uçot qaydaları",
-        category: "Vergi",
+        category: "Vergi təlimi",
         format: "Əyani",
+        teacher: 'Emin Səttarov',
+        nameTitle: 'ES',
+        tecrube:'15+ il təcrübə',
         price: 350
     },
     {
@@ -61,7 +68,7 @@ export const trainings: Training[] = [
         jobOpportunity: "80+ bal – iş imkanı",
         schedule: "Onlayn, həftədə 2 dəfə, 19:00-21:00",
         topics: "İşə qəbul, əmək müqaviləsi, əmək haqqı hesablanması",
-        category: "HR",
+        category: "Ən məşhur",
         format: "Onlayn",
         price: 450
     },
@@ -74,11 +81,14 @@ export const trainings: Training[] = [
         groupSize: "3-8 nəfər",
         language: "Azərbaycan",
         address: "Aynalı Plaza",
-        jobOpportunity: "90 bal yığanlar iş intervyusuna dəvət",
+        sertifikat: "90 bal yığanlar iş intervyusuna dəvət",
         schedule: "Əyani, həftədə 2 dəfə, 19:00-21:00",
         topics: "Əmək haqqı tənzimləmələri, gəlir vergisi, sosial sığorta, icbari tibbi sığorta",
-        category: "Əməkhaqqı təlimləri",
+        category: "HR Təlimi",
         format: "Əyani",
+        teacher: 'Emin Səttarov',
+        nameTitle: 'ES',
+        tecrube:'15+ il təcrübə',
         price: 200
     },
     {
@@ -93,7 +103,7 @@ export const trainings: Training[] = [
         jobOpportunity: "80+ bal – iş imkanı",
         schedule: "Əyani, həftədə 2 dəfə, 19:00-21:00",
         topics: "Vergi növləri, bəyannamələr, uçot qaydaları",
-        category: "Vergi",
+        category: "Ekspert səviyyə",
         format: "Əyani",
         price: 350
     },

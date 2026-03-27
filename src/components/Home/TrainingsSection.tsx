@@ -13,19 +13,21 @@ import {
 import { ChevronRight, Clock } from 'lucide-react'
 import { getFeaturedTrainings, getTrainings } from '@/api/trainings'
 import type { Training } from '@/data/trainings'
+import { Link } from 'react-router-dom';
 function TrainingsSection() {
     const [dataset, setData] = useState<Training[] | null>(null)
     useEffect(() => {
         getFeaturedTrainings().then(setData)
     }, [])
     return (
-        <div className='w-[80%] mx-auto mt-10 flex flex-col '>
+        <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-10 flex flex-col '>
 
             <div className='w-full flex items-center justify-between p-2 mb-10 mt-3'>
-                <h1 className='text-4xl text-gray-800 font-bold'>Təlimlər</h1>
-                 <button className='bg-gradient-to-br from-blue-800 to-green-700 py-4 px-8 flex shadow-xl shadow-[1px_1px_4px_#3A6F43]  items-center justify-center text-[15px] font-bold text-white gap-3 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-2xl' >
-                    <span>Bütün təlimlər</span>
-                </button>
+                <h1 className='text-[23px] sm:text-[28px]  md:text-[34px] text-gray-800 font-bold'>Təlimlər</h1>
+                <Link to={'/Təlimlər'}>
+                    <button className='bg-gradient-to-br from-blue-800 to-green-700 md:py-3 md:px-7 sm:py-[10px] sm:px-[22px] py-2 px-[18px] flex shadow-xl shadow-[1px_1px_4px_#3A6F43]  items-center justify-center text-[13px] md:text-[16px] font-bold text-white gap-3 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-2xl' >
+                        <span>Bütün təlimlər</span>
+                    </button></Link>
             </div>
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7'>
                 {
@@ -47,9 +49,9 @@ function TrainingsSection() {
                                     </div>
                                 </CardDescription>
                                 <div>
-                                    <button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-2 px-5 flex items-center mt-auto justify-center text-lg text-white gap-3 rounded-xl cursor-pointer'>
-                                        <span>Ətraflı </span><ChevronRight />
-                                    </button>
+                                    <Link to={`/TelimDetail/${data.id}`}><button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-2.5 px-4 flex items-center mt-auto justify-center text-md text-white gap-3 rounded-xl cursor-pointer'>
+                                        <span>Ətraflı </span><ChevronRight size={20} />
+                                    </button></Link>
                                 </div>
                             </CardHeader>
 

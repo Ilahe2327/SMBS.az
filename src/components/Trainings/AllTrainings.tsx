@@ -4,6 +4,7 @@ import type { Training } from '@/data/trainings'
 import { ChevronRight, Clock } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import { PiUsersThree } from 'react-icons/pi'
+import { Link } from 'react-router-dom'
 
 function AllTrainings() {
     const [dataset, setData] = useState<Training[] | null>(null)
@@ -36,9 +37,10 @@ function AllTrainings() {
                                         </div>
                                     </CardDescription>
                                     <div>
-                                        <button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-2 px-5 flex items-center mt-auto justify-center text-lg text-white gap-3 rounded-xl cursor-pointer'>
-                                            <span>Ətraflı </span><ChevronRight />
-                                        </button>
+                                        <Link to={`/TelimDetail/${data.id}`}>
+                                            <button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-2 px-5 flex items-center mt-auto justify-center text-lg text-white gap-3 rounded-xl cursor-pointer'>
+                                                <span>Ətraflı </span><ChevronRight />
+                                            </button></Link>
                                     </div>
                                 </CardHeader>
 

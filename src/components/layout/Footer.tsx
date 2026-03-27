@@ -11,7 +11,7 @@ import { FaYoutube } from "react-icons/fa";
 const Footer = () => {
   return (
     <footer className="w-full h-auto pt-10 border-t" >
-      <div className='container mx-auto py-12 px-4 grid place-items-center sm:place-items-start text-center sm:text-left grid-cols-1 sm:grid-cols-2 lg:grid-cols-10 gap-8'>
+      <div className='w-[82%] mx-auto py-12 px-4 grid place-items-center sm:place-items-start text-center sm:text-left grid-cols-1 sm:grid-cols-2 lg:grid-cols-10 gap-8'>
 
         <div className='lg:col-span-3 col-span-1 place-content-center place-items-center'>
           <div className='flex w-full gap-3 items-center justify-start py-3'>
@@ -70,7 +70,7 @@ const Footer = () => {
         </div>
 
       </div>
-      <div className='container mx-auto py-6 text-center text-[12px] border-t border-gray-400'>
+      <div className='w-[82%] mx-auto py-6 text-center text-[12px] border-t border-gray-400'>
         <div className={`flex flex-col md:flex-row justify-between mb-2 text-black/60`}>
           <p>© SM Business School. Bütün hüquqlar qorunur.</p>
           <p>Hazırladı: Millisoft</p>

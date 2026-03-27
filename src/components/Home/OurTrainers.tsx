@@ -20,11 +20,11 @@ function OurTrainers() {
         getFeaturedTrainers().then(setData)
     }, [])
     return (
-        <div className='w-[80%] mx-auto mt-20 flex flex-col w-[75%]'>
+        <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-20 flex flex-col'>
 
             <div className='w-full flex items-center justify-between p-2 mb-10 mt-3'>
-                <h1 className='text-4xl text-gray-800 font-bold'>Təlimçilərimiz</h1>
- <button className='bg-gradient-to-br from-blue-800 to-green-700 py-4 px-8 flex shadow-xl shadow-[1px_1px_4px_#3A6F43]  items-center justify-center text-[15px] font-bold text-white gap-3 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-2xl' >
+                <h1 className='text-[23px] sm:text-[28px]  md:text-[34px] text-gray-800 font-bold'>Təlimçilərimiz</h1>
+                <button className='bg-gradient-to-br from-blue-800 to-green-700 md:py-3 md:px-7 sm:py-[10px] sm:px-[22px] py-2 px-[18px] flex shadow-xl shadow-[1px_1px_4px_#3A6F43]  items-center justify-center text-[13px] md:text-[16px] font-bold text-white gap-3 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-2xl' >
                     <span>Bütün təlimçilər</span>
                 </button>
             </div>
@@ -36,7 +36,7 @@ function OurTrainers() {
                             <img
                                 src={data.image}
                                 alt="Event cover"
-                                className="relative z-20 aspect-video h-48 sm:h-56 md:h-80 rounded-t-2xl w-full object-cover object-top overflow-hidden  dark:brightness-40"
+                                className="relative z-20 aspect-video h-76 sm:h-78 md:h-80 rounded-t-2xl w-full object-cover object-top overflow-hidden  dark:brightness-40"
                             />
                             <CardHeader className='text-center'>
                                 <CardTitle className='text-lg'>{data.name}</CardTitle>

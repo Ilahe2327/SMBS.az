@@ -20,25 +20,26 @@ function TestimonialsSection() {
         getFeaturedBlogs().then(setData)
     }, [])
     return (
-        <div className='w-[80%] mx-auto mt-10 flex flex-col '>
+        <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-10 flex flex-col '>
 
-            <div className='w-full flex items-center justify-between p-2 mb-10 mt-3'>
-                <h1 className='text-4xl text-gray-800 font-bold'>Tövsiyələrimiz </h1>
-               <button className='bg-gradient-to-br from-blue-800 to-green-700 py-4 px-8 flex shadow-xl shadow-[1px_1px_4px_#3A6F43]  items-center justify-center text-[15px] font-bold text-white gap-3 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-2xl' >
+            <div className='w-full flex items-center justify-between py-2 mb-10 mt-3'>
+                <h1 className='text-[23px] sm:text-[28px]  md:text-[34px] text-gray-800 font-bold'>Tövsiyələrimiz </h1>
+                <button className='bg-gradient-to-br from-blue-800 to-green-700 md:py-3 md:px-7 sm:py-[10px] sm:px-[22px] py-2 px-[18px]  flex shadow-xl shadow-[1px_1px_4px_#3A6F43]  items-center justify-center text-[12px] md:text-[16px]  font-bold text-white gap-3 rounded-xl cursor-pointer hover:-translate-y-1 duration-500 hover:shadow-2xl' >
                     <span>Bütün tövsiyələr</span>
                 </button>
             </div>
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7'>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
                 {
                     dataset && dataset.map((data) => (
-                        <Card key={data.id} className="relative h-[480px] mx-auto w-full max-w-sm pt-0 border-t-0 border-[rgba(241,241,241,0.2)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
+                        <Card key={data.id} className="relative mx-auto w-full pt-0 border-t-0 border-[rgba(241,241,241,0.2)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
                             {/* <div className="absolute inset-0 z-30 aspect-video bg-black/15 group-hover:scale-105 transition-transform duration-1000" /> */}
-                            <img
-                                src={data.image}
-                                alt="Event cover"
-
-                                className="relative w-[391px] h-[256px] z-20 aspect-video w-full object-cover  dark:brightness-40 group-hover:scale-105 transition-transform duration-1000"
-                            />
+                            <div className='relative h-48 sm:h-56 md:h-64 w-full overflow-hidden rounded-t-2xl bg-gray-200'>
+                                <img
+                                    src={data.image}
+                                    alt="Event cover"
+                                    className="relative w-full h-full z-20 aspect-video w-full object-cover  dark:brightness-40 group-hover:scale-105 transition-transform duration-1000"
+                                />
+                            </div>
                             <CardHeader className='h-[40%] p-4 flex gap-3 flex-col'>
                                 <CardTitle>
                                     <h1 className='text-xl h-auto w-[80%] overflow-hidden group-hover:text-blue-700 duration-800 line-clamp-2'>{data.title}</h1>

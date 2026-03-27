@@ -8,6 +8,8 @@ import Trainers from '@/pages/Trainers'
 import Students from '@/pages/Students'
 import Contact from '@/pages/Contact'
 import Blog from '@/pages/Blog'
+import TrainingDetail from '@/pages/TrainingDetail'
+import TrainerDetail from '@/pages/TrainerDetail'
 
 function AppRoutes() {
     return (
@@ -17,6 +19,8 @@ function AppRoutes() {
                     <Route path='/' element={<Home />} />
                     <Route path='/Haqqımızda' element={<About />} />
                     <Route path='/Təlimlər' element={<Trainings />} />
+                    <Route path='/TelimDetail/:id' element={<TrainingDetail />} />
+                    <Route path='/TelimciDetail/:id' element={<TrainerDetail />} />
                     <Route path='/Təlimçilər' element={<Trainers />} />
                     <Route path='/Tələbələr' element={<Students />} />
                     <Route path='/Bloglar' element={<Blog />} />

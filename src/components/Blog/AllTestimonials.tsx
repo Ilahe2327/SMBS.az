@@ -1,0 +1,90 @@
+import React, { useEffect, useState } from 'react'
+import {
+    Card,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card"
+import {
+    Pagination,
+    PaginationContent,
+    PaginationEllipsis,
+    PaginationItem,
+    PaginationLink,
+    PaginationNext,
+    PaginationPrevious,
+} from "@/components/ui/pagination"
+import { Calendar, ChevronRight, Clock } from 'lucide-react'
+import { getBlogs } from '@/api/blogs';
+import type { Blogs } from '@/data/blogs';
+function AllTestimonials() {
+    const [dataset, setData] = useState<Blogs[] | null>(null)
+    useEffect(() => {
+        getBlogs().then(setData)
+    }, [])
+    return (
+        <div className='w-[75%] mx-auto mt-20'>
+            <div className='w-full flex items-center justify-start p-2 mb-10 mt-3'>
+                <h1 className='text-3xl text-gray-800 font-semibold'>Son Məqalələr </h1>
+            </div>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7'>
+                {
+                    dataset && dataset.map((data) => (
+                        <Card key={data.id} className="relative h-[480px] mx-auto w-full max-w-sm pt-0 border-t-0 border-[rgba(241,241,241,0.2)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
+                            {/* <div className="absolute inset-0 z-30 aspect-video bg-black/15 group-hover:scale-105 transition-transform duration-1000" /> */}
+                            <img
+                                src={data.image}
+                                alt="Event cover"
+
+                                className="relative w-[380px] h-[256px] z-20 aspect-video w-full object-cover  dark:brightness-40 group-hover:scale-105 transition-transform duration-1000"
+                            />
+                            <CardHeader className='h-[40%] p-4 flex gap-3 flex-col'>
+                                <CardTitle>
+                                    <h1 className='text-xl h-auto w-[80%] overflow-hidden group-hover:text-blue-700 duration-800 line-clamp-2'>{data.title}</h1>
+                                </CardTitle>
+                                <CardDescription>
+                                    <p className='line-clamp-2'>{data.description}</p>
+                                </CardDescription>
+                                <div className='flex justify-between w-full'>
+                                    <div className='flex items-center my-3 text-black/60 text-[14px]'>
+                                        <Calendar size={15} /><span className='mr-7 ml-1'>2026 M03 23</span>
+                                        <Clock size={19} className='mr-2' /> <span >10 dəqiqə oxu</span>
+                                    </div>
+                                    <button className='py-2 px-3 flex items-center mt-auto justify-center text-sm text-black/70 gap-2 shadow rounded-lg border cursor-pointer hover:bg-blue-600 hover:text-white'>
+                                        <span>Oxu </span><ChevronRight size={18} />
+                                    </button>
+                                </div>
+                            </CardHeader>
+                        </Card>
+                    ))
+                }
+
+            </div>
+            <div className='my-15'>
+                <Pagination>
+                    <PaginationContent className='flex gap-4'>
+                        <PaginationItem className='border rounded-full'>
+                            <PaginationPrevious href="#" />
+                        </PaginationItem>
+                        <PaginationItem>
+                            <PaginationLink className={`rounded-full text-bold `} href="#" isActive>1</PaginationLink>
+                        </PaginationItem>
+                        <PaginationItem>
+                            <PaginationLink className=' rounded-full text-bold' href="#" >
+                                2
+                            </PaginationLink>
+                        </PaginationItem>
+                        <PaginationItem>
+                            <PaginationLink className={`rounded-full text-bold `} href="#">3</PaginationLink>
+                        </PaginationItem>
+                        <PaginationItem  className='border rounded-full text-gray-500'>
+                            <PaginationNext className='text-gray-500' href="#" />
+                        </PaginationItem>
+                    </PaginationContent>
+                </Pagination>
+            </div>
+        </div>
+    )
+}
+
+export default AllTestimonials

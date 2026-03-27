@@ -1,0 +1,108 @@
+import { getTrainingsById } from '@/api/trainings'
+import type { Training } from '@/data/trainings'
+import { Calendar, Clock } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
+import { HiOutlineLocationMarker } from "react-icons/hi";
+import { HiOutlineBriefcase } from "react-icons/hi";
+import { Link, useParams } from 'react-router-dom'
+import { HiOutlineDocumentText } from "react-icons/hi";
+// import { IoPersonOutline } from "react-icons/io5";
+import { MdPersonOutline } from "react-icons/md";
+function TrainingDetailCom() {
+    const [data, setData] = useState<Training | null>(null)
+    const { id } = useParams()
+    useEffect(() => {
+        getTrainingsById(Number(id)).then(setData)
+    }, [id])
+    return (
+        <div className='w-[80%] mx-auto'>
+            <div className='mt-20'>
+                <div className='bg-gradient-to-r from-blue-700 to-green-700 text-white text-md font-bold w-36 p-2  text-center rounded-full'>{data?.category}</div>
+                <div className='mt-8'>
+                    <h1 className='text-[54px] font-semibold font-sanfrancisco text-gray-800'>{data?.title}</h1>
+                    <p className='text-gray-500 text-xl my-5.5'>{data?.description}</p>
+                </div>
+                <div className='grid grid-cols-3 gap-7 mt-10'>
+                    <div className='flex gap-6 border shadow-xl bg-white border-gray-100 rounded-2xl p-6'>
+                        <div className='p-4.5 bg-blue-100 rounded-xl'>
+                            <Clock />
+                        </div>
+                        <div className='flex flex-col items-start justify-center'> <p className='text-md text-gray-500'>Müddət</p>
+                            <p className='text-xl font-bold'>{data?.duration}</p></div>
+                    </div>
+                    <div className='flex gap-6 border shadow-xl bg-white border-gray-100 rounded-2xl p-6'>
+                        <div className='p-4.5 bg-green-100 rounded-xl'>
+                            <Clock />
+                        </div>
+                        <div className='flex flex-col items-start justify-center'> <p className='text-md text-gray-500'>Qrup həcmi</p>
+                            <p className='text-xl font-bold'>{data?.groupSize}</p></div>
+                    </div>
+                    <div className='flex gap-6 border shadow-xl bg-white border-gray-100 rounded-2xl p-6'>
+                        <div className='p-4.5 bg-purple-100 rounded-xl'>
+                            <Clock />
+                        </div>
+                        <div className='flex flex-col items-start justify-center'> <p className='text-md text-gray-500'>Dil</p>
+                            <p className='text-xl font-bold'>{data?.language}</p></div>
+                    </div>
+
+                </div>
+                {/* asagi div */}
+                <div className='flex gap-10 mt-20 '>
+                    <div className='w-[65%] flex flex-col gap-7'>
+                        {/* sol div */}
+                        <div className='flex items-center gap-6 border shadow-xl bg-white border-gray-100 rounded-2xl p-10'>
+                            <div className='flex flex-col items-start justify-center gap-4'> <h2 className='text-2xl !font-sanfrancisco flex gap-4 items-center justify-center   text-gray-900' style={{
+                                fontWeight: '700'
+                            }}> <Clock color='blue' /> Təlim haqqında</h2>
+                                <p className='text-lg text-gray-800'>{data?.topics}</p></div>
+                        </div>
+                        <div className='flex items-center gap-6 border shadow-xl bg-white border-gray-100 rounded-2xl p-10'>
+                            <div className='flex flex-col items-start justify-center'> <h2 className='text-2xl !font-sanfrancisco flex gap-4 items-center justify-center   text-gray-900' style={{
+                                fontWeight: '700'
+                            }}><HiOutlineDocumentText color='green' /> Əhatə olunan mövzular</h2>
+                                <p className='text-lg text-gray-800'>{data?.topics}</p></div>
+                        </div>
+                        <div className='flex items-center gap-6 border shadow-xl bg-blue-50 border-gray-100 rounded-2xl p-10'>
+                            <div className='flex flex-col items-start justify-center'> <h2 className='text-2xl !font-sanfrancisco flex gap-4 items-center justify-center   text-gray-900' style={{
+                                fontWeight: '700'
+                            }}><Calendar color='blue' /> Cədvəl</h2>
+                                <p className='text-lg text-gray-800'>{data?.schedule}</p></div>
+                        </div>
+
+                        <div className={`items-center gap-6 border shadow-xl bg-white border-gray-100 rounded-2xl p-10 ${data?.jobOpportunity ? 'hidden' : 'flex'}`} >
+                            <div className='flex flex-col items-start justify-center'> <h2 className='text-2xl !font-sanfrancisco flex gap-4 items-center justify-center   text-gray-900' style={{
+                                fontWeight: '700'
+                            }}><MdPersonOutline className='text-purple-600' /> Müəllim</h2>
+                                <div className='flex gap-5 mt-7'>
+                                    <div className='p-5 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-2xl font-bold text-white rounded-full'>{data?.nameTitle}</div>
+                                    <div className='flex flex-col gap-1 justify-center '>
+                                        <h2 className='text-2xl font-bold'>{data?.teacher}</h2>
+                                        <p className='text-lg text-gray-800'>{data?.tecrube}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className='w-[33%] sticky top-5 h-fit mb-auto flex flex-col gap-8 border shadow-xl bg-white border-gray-100 rounded-2xl p-8'>
+                        <div className='w-full flex flex-col gap-4'>
+                            <h2 className='text-xl font-bold flex gap-2'> <HiOutlineLocationMarker size={24} color='red' /> Ünvan</h2>
+                            <p className='text-lg text-gray-600'>{data?.address}</p>
+                        </div>
+                        <hr />
+                        <div className='w-full flex flex-col gap-4'>
+                            <h2 className='text-xl font-bold flex gap-2'><HiOutlineBriefcase size={24} color='green' /> {data?.jobOpportunity ? "İş imkanı" : "Sertifikat"}</h2>
+                            <p className={`p-2 rounded text-lg text-gray-600 ${data?.jobOpportunity ? 'bg-green-50' : 'bg-amber-50'}`}>{data?.jobOpportunity ?? data?.sertifikat}</p>
+                        </div>
+                        <hr />
+                        <div className='flex flex-col gap-4'>
+                            <Link to={'/Əlaqə'}><button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-3.5 px-5 flex items-center mt-auto justify-center text-lg text-white gap-3 rounded-xl cursor-pointer font-semibold'>Müraciət et</button></Link>
+                            <Link to={'/Əlaqə'}><button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-3.5 px-5 flex items-center mt-auto justify-center text-lg text-white gap-3 rounded-xl cursor-pointer font-semibold'>Proqramı yüklə</button></Link>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default TrainingDetailCom

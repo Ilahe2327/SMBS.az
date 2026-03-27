@@ -1,0 +1,36 @@
+import React from 'react'
+import { QRCodeSVG } from 'qrcode.react'
+import { Search } from 'lucide-react'
+import { FcNext } from 'react-icons/fc'
+function CertificateVerification() {
+    return (
+        <div className='mt-15 mb-20'>
+            <div className='flex flex-col gap-3 justify-center items-center py-15'>
+                <h1 className='text-4xl md:text-4xl text-gray-900 font-bold text-center'>Sertifikatın Doğruluğu</h1>
+                <p className='text-[20px] w-[60%] text-gray-600  text-center'>Sertifikatınızın həqiqiliyini QR kod vasitəsilə təsdiq edin və ya sistemdən endirin</p>
+            </div>
+            <div className='w-[100%] mx-auto rounded-3xl  bg-[#F5FAFE] shadow-2xl p-15  '>
+                <div className='w-[70%] flex justify-evenly items-center gap-16 mx-auto' >
+                    <div className='p-4 bg-gray-200 rounded-3xl border-dashed border-4 border-gray-400'>
+                        <QRCodeSVG value="https://smbs.az/sertifikat" className='rounded' size={150} />
+                    </div>
+                    <form action="" className='space-y-6 w-full'>
+                        <div className='w-full relative flex justify-center items-center'>
+                            <input type="text" placeholder="Sertifikat nömrəsini daxil edin" className="w-full px-6 py-4 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-all duration-300 bg-white/80 backdrop-blur-sm text-slate-700 placeholder-slate-400 font-medium"></input>
+                            <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
+                                {/* <i className="fas fa-search text-slate-400"></i> */}
+                                <Search className='text-slate-400' />
+                            </div>
+
+                        </div>
+                        <div className='flex  justify-center items-center gap-4 bg-gradient-to-br from-blue-700 to-green-600 p-3 rounded-3xl text-white'>
+                            <button>Təsdiqlə və Yüklə</button> <FcNext color='white' />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default CertificateVerification

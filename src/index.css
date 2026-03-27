@@ -157,3 +157,7 @@
 .text-zinc-900 {
   color: var(--color-zinc-900);
 }
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #3b82f6 #1e293b;
+}

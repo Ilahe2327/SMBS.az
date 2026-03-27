@@ -1,4 +1,5 @@
-import Breadcrumb from '@/components/ui/breadcrumb'
+import ContactSection from '@/components/Contact/ContactSection'
+import Breadcrumb from '@/components/ui/Breadcrumb'
 import React from 'react'
 
 function Contact() {
@@ -8,7 +9,7 @@ function Contact() {
                 <Breadcrumb />
             </div>
             <div>
-
+                <ContactSection/>
             </div>
         </div>
     )
