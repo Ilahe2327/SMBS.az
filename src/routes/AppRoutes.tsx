@@ -11,7 +11,6 @@ import Blog from '@/pages/Blog'
 import TrainingDetail from '@/pages/TrainingDetail'
 import TrainerDetail from '@/pages/TrainerDetail'
 import CareerAdvice from '@/pages/CareerAdvice'
-import { ScrollRestoration } from 'react-router-dom';
 import { ScrollToTop } from '@/ScrollToTop'
 import BlogDetail from '@/pages/BlogDetail'
 function AppRoutes() {
