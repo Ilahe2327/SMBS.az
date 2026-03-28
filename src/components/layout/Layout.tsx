@@ -1,6 +1,8 @@
 import React from 'react'
 import Header from './Header'
 import Footer from './Footer'
+import BackToTop from '../ui/BackToTop'
+import WhatsAppFloatButton from '../ui/WhatsAppFloatButton'
 
 
 interface LayoutProps{
@@ -14,6 +16,9 @@ function Layout({children}:LayoutProps) {
             children
         }
         <Footer/>
+        
+        <BackToTop />
+        <WhatsAppFloatButton />
     </div>
   )
 }
