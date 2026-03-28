@@ -30,9 +30,9 @@ function SupportSection() {
                         </div>
                     </div>
                 </div>
-                <div className='w-full md:w-4/7 border-[rgba(226,232,240,0.4)] shadow-xl p-8 rounded-2xl'>
+                <div className='w-full sm:max-w-full md:max-w-[60%] md:w-4/7 border-[rgba(226,232,240,0.4)] shadow-xl p-8 rounded-2xl'>
                     {/* left */}
-                    <form className="w-full sm:max-w-full md:max-w-[60%] bg-white p-6 sm:p-8 rounded-2xl shadow-lg space-y-6">
+                    <form className="w-full  bg-white p-6 sm:p-8 rounded-2xl shadow-lg space-y-6">
                         <div className="flex flex-col">
                             <label className="text-gray-700 font-medium mb-1">Ad və soyad</label>
                             <input type="text" placeholder="Adınızı daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500" />

@@ -12,9 +12,12 @@ import TrainerDetail from '@/pages/TrainerDetail'
 import AdminDashboard from '../pages/AdminDashboard'
 import AdminSidebar from '@/components/Admin/AdminSidebar'
 import AdminComingSoon from '@/components/Admin/AdminComingSoon'
-
+import CareerAdvice from '@/pages/CareerAdvice'
+import { ScrollToTop } from '@/ScrollToTop'
+import BlogDetail from '@/pages/BlogDetail'
 function AppRoutes() {
     return (
+                <ScrollToTop />
         <Routes>
             <Route element={<Layout />}>
                 <Route path='/' element={<Home />} />
@@ -25,6 +28,8 @@ function AppRoutes() {
                 <Route path='/Təlimçilər' element={<Trainers />} />
                 <Route path='/Tələbələr' element={<Students />} />
                 <Route path='/Bloglar' element={<Blog />} />
+                    <Route path='/BlogDetail/:id' element={<BlogDetail />} />
+                    <Route path='/Karyera-Meslehetleri' element={<CareerAdvice />} />
                 <Route path='/Əlaqə' element={<Contact />} />
             </Route>
 

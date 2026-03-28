@@ -59,7 +59,7 @@ function TrainingFilterSection() {
     ]
 
     return (
-        <div className='w-[80%] mx-auto mb-30'>
+        <div className='w-[100%] max-w-[1280px] px-6 mx-auto mb-30'>
             <div className='pt-15'>
                 <Breadcrumb />
             </div>
@@ -74,8 +74,8 @@ function TrainingFilterSection() {
                 </div>
             </div>
             <div className='flex flex-col gap-6 mt-15 items-center justify-center'>
-                <h1 className='text-4xl font-semibold text-gray-800'>Öz proqramını tap </h1>
-                <p className='text-xl text-gray-500 w-[50%] mx-auto text-center'>Sizə ən uyğun təlim proqramını tapmaq üçün filtrlərə uyğun seçim edin</p>
+                <h1 className='text-xl sm:text-3xl lg:text-4xl font-semibold text-gray-800'>Öz proqramını tap </h1>
+                <p className='text-lg lg:text-xl text-gray-500 w-full sm:w-[50%] mx-auto text-center'>Sizə ən uyğun təlim proqramını tapmaq üçün filtrlərə uyğun seçim edin</p>
             </div>
             <div className='flex flex-col bg-white/90 w-full p-10 my-15 shadow-2xl items-center rounded-3xl'>
                 <div className='w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  items-center justify-between gap-10 '>
@@ -140,9 +140,9 @@ function TrainingFilterSection() {
                         </Select>
                     </div>
                 </div>
-                <div className='flex gap-7 mt-8'>
-                    <button className='bg-gradient-to-br from-blue-800 to-green-700 py-3 px-6 mt-4 flex items-center justify-center text-[13px] text-white font-bold gap-3 rounded-full cursor-pointer hover:scale-110 duration-500 hover:shadow-[2px_2px_3px_#005EC6 hover:from-blue-700 hover:to-green-800' onClick={handleFilter}>Doğru proqramı tap</button>
-                    <button className='border-gray-400 border py-3 px-6 mt-4 flex items-center justify-center text-[15px] text-black/70 font-bold gap-3 rounded-full cursor-pointer group hover:scale-105 duration-500' onClick={handleReset}>Sıfırla</button>
+                <div className='flex w-full sm:flex-row flex-col justify-center sm:gap-7 gap-2 mt-8'>
+                    <button className='bg-gradient-to-br from-blue-800 to-green-700 w-full sm:w-auto py-3 px-6 mt-4 flex items-center justify-center text-[13px] text-white font-bold gap-3 rounded-full cursor-pointer hover:scale-110 duration-500 hover:shadow-[2px_2px_3px_#005EC6 hover:from-blue-700 hover:to-green-800' onClick={handleFilter}>Doğru proqramı tap</button>
+                    <button className='border-gray-400 border py-3 px-6 mt-4 w-full sm:w-auto flex items-center justify-center text-[15px] text-black/70 font-bold gap-3 rounded-full cursor-pointer group hover:scale-105 duration-500' onClick={handleReset}>Sıfırla</button>
                 </div>
             </div>
         </div>

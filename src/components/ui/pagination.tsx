@@ -3,7 +3,8 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
-
+import { SlArrowLeft } from "react-icons/sl";
+import { SlArrowRight } from "react-icons/sl";
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -47,7 +48,7 @@ function PaginationLink({
   return (
     <Button
       asChild
-      variant={isActive ? "outline" : "link"}
+      variant={isActive ? "outline" : "outline"}
       size={size}
       className={`${cn(className)} ${isActive ? 'p-5 bg-gradient-to-br from-blue-700 to-green-400  text-white hover:text-white' : 'bg-transparent border p-5 text-black'} `}
     >
@@ -63,7 +64,7 @@ function PaginationLink({
 
 function PaginationPrevious({
   className,
-  text = "Əvvəlki",
+  text = 'Əvvəlki',
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
@@ -73,7 +74,7 @@ function PaginationPrevious({
       className={`${cn("no-underline!", className)}`}
       {...props}
     >
-      {/* <ChevronLeftIcon data-icon="inline-start" /> */}
+      <ChevronLeftIcon data-icon="inline-center" />
       <span className="hidden sm:block text-gray-500">{text}</span>
     </PaginationLink>
   )
@@ -81,7 +82,7 @@ function PaginationPrevious({
 
 function PaginationNext({
   className,
-  text = "Sonrakı",
+  text = 'Növbəti',
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
@@ -92,7 +93,7 @@ function PaginationNext({
       {...props}
     >
       <span className="hidden sm:block text-gray-500 text-center">{text}</span>
-      {/* <ChevronRightIcon data-icon="inline-end" /> */}
+      <ChevronRightIcon data-icon="inline-center" />
     </PaginationLink>
   )
 }

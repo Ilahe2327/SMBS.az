@@ -8,6 +8,7 @@ import { FaLinkedinIn } from "react-icons/fa";
 
 import { FaFacebookF } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa";
+import { Link } from 'react-router-dom';
 const Footer = () => {
   return (
     <footer className="w-full h-auto pt-10 border-t" >
@@ -37,12 +38,12 @@ const Footer = () => {
         <div className={`lg:col-span-2 mt-7 text-black/80  text-sm gap-2`}>
           <div className='flex flex-col justify-between gap-4'>
             <h1 className={`text-black/90 text-[17px] font-semibold gap-1`}>Sürətli keçidlər</h1>
-            <div className='text-black/80 text-[13px] flex flex-col gap-3'>
-              <a href={'#aboutSection'}>Ana Səhifə</a>
-              <a href={'#services'}>Haqqımızda</a>
-              <a href={'#mentors'}>Kurslar</a>
-              <a href={'#branch'}>Xidmətlər</a>
-              <a href={'#contact'}>Əlaqə</a>
+            <div className='text-black/80 text-[13px] flex flex-col gap-3 cursor-pointer'>
+              <Link to={'/'} className='hover:text-blue-500'>Ana Səhifə</Link>
+              <Link to={'Haqqımızda'} className='hover:text-blue-500'>Haqqımızda</Link>
+              <Link to={'Təlimlər'} className='hover:text-blue-500'>Kurslar</Link>
+              <Link to={'Karyera-Meslehetleri'} className='hover:text-blue-500'>Xidmətlər</Link>
+              <Link to={'Əlaqə'} className='hover:text-blue-500'>Əlaqə</Link>
             </div>
           </div>
         </div>

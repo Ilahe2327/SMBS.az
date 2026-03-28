@@ -4,7 +4,7 @@ import Breadcrumb from '@/components/ui/Breadcrumb'
 function BlogMain() {
     return (
         <div className='bg-[#E8EFFF]'>
-            <div className=' w-[80%] mx-auto py-15'>
+            <div className='w-[80%] mx-auto py-15'>
                 <div>
                     <Breadcrumb />
                 </div>

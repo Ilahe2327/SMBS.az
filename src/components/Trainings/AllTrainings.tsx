@@ -37,10 +37,9 @@ function AllTrainings() {
                                         </div>
                                     </CardDescription>
                                     <div>
-                                        <Link to={`/TelimDetail/${data.id}`}>
-                                            <button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-2 px-5 flex items-center mt-auto justify-center text-lg text-white gap-3 rounded-xl cursor-pointer'>
-                                                <span>Ətraflı </span><ChevronRight />
-                                            </button></Link>
+                                        <Link to={`/TelimDetail/${data.id}`}><button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-2.5 px-4 flex items-center mt-auto justify-center text-md text-white gap-3 rounded-xl cursor-pointer'>
+                                            <span>Ətraflı </span><ChevronRight size={20} />
+                                        </button></Link>
                                     </div>
                                 </CardHeader>
 
