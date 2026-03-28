@@ -14,6 +14,7 @@ import { Calendar, ChevronRight, Clock } from 'lucide-react'
 import { getFeaturedTrainings, getTrainings } from '@/api/trainings'
 import { getFeaturedBlogs } from '@/api/blogs';
 import type { Blogs } from '@/data/blogs';
+import { Link } from 'react-router-dom';
 function TestimonialsSection() {
     const [dataset, setData] = useState<Blogs[] | null>(null)
     useEffect(() => {
@@ -31,34 +32,38 @@ function TestimonialsSection() {
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
                 {
                     dataset && dataset.map((data) => (
-                        <Card key={data.id} className="relative mx-auto w-full pt-0 border-t-0 border-[rgba(241,241,241,0.2)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
-                            {/* <div className="absolute inset-0 z-30 aspect-video bg-black/15 group-hover:scale-105 transition-transform duration-1000" /> */}
-                            <div className='relative h-48 sm:h-56 md:h-64 w-full overflow-hidden rounded-t-2xl bg-gray-200'>
-                                <img
-                                    src={data.image}
-                                    alt="Event cover"
-                                    className="relative w-full h-full z-20 aspect-video w-full object-cover  dark:brightness-40 group-hover:scale-105 transition-transform duration-1000"
-                                />
-                            </div>
-                            <CardHeader className='h-[40%] p-4 flex gap-3 flex-col'>
-                                <CardTitle>
-                                    <h1 className='text-xl h-auto w-[80%] overflow-hidden group-hover:text-blue-700 duration-800 line-clamp-2'>{data.title}</h1>
-                                </CardTitle>
-                                <CardDescription>
-                                    <p className='line-clamp-2'>{data.description}</p>
-                                </CardDescription>
-                                <div className='flex justify-between w-full'>
-                                    <div className='flex items-center my-3 text-black/60 text-[14px]'>
-                                        <Calendar size={15} /><span className='mr-7 ml-1'>2026 M03 23</span>
-                                        <Clock size={19} className='mr-2' /> <span >10 dəqiqə oxu</span>
-                                    </div>
-                                    <button className='py-2 px-3 flex items-center mt-auto justify-center text-sm text-black/70 gap-2 shadow rounded-lg border cursor-pointer hover:bg-blue-600 hover:text-white'>
-                                        <span>Oxu </span><ChevronRight size={18} />
-                                    </button>
+                        <Link to={`BlogDetail/${data.id}`} key={data.id}>
+                            <Card className="relative mx-auto w-full pt-0 border-t-0 border-[rgba(241,241,241,0.2)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
+                                {/* <div className="absolute inset-0 z-30 aspect-video bg-black/15 group-hover:scale-105 transition-transform duration-1000" /> */}
+                                <div className='relative h-48 sm:h-56 md:h-64 w-full overflow-hidden rounded-t-2xl bg-gray-200'>
+                                    <img
+                                        src={data.image}
+                                        alt="Event cover"
+                                        className="relative w-full h-full z-20 aspect-video w-full object-cover  dark:brightness-40 group-hover:scale-105 transition-transform duration-1000"
+                                    />
                                 </div>
-                            </CardHeader>
+                                <CardHeader className='h-[40%] p-4 flex gap-3 flex-col'>
+                                    <CardTitle>
+                                        <h1 className='text-xl h-auto w-[80%] overflow-hidden group-hover:text-blue-700 duration-800 line-clamp-2'>{data.title}</h1>
+                                    </CardTitle>
+                                    <CardDescription>
+                                        <p className='line-clamp-2'>{data.description}</p>
+                                    </CardDescription>
+                                    <div className='flex justify-between w-full'>
+                                        <div className='flex items-center my-3 text-black/60 text-[14px]'>
+                                            <Calendar size={15} /><span className='mr-7 ml-1'>2026 M03 23</span>
+                                            <Clock size={19} className='mr-2' /> <span >10 dəqiqə oxu</span>
+                                        </div>
+                                        <Link to={`BlogDetail/${data.id}`}>
+                                            <button className='py-2 px-3 flex items-center mt-auto justify-center text-sm text-black/70 gap-2 shadow rounded-lg border cursor-pointer hover:bg-blue-600 hover:text-white'>
+                                                <span>Oxu </span><ChevronRight size={18} />
+                                            </button>
+                                        </Link>
+                                    </div>
+                                </CardHeader>
 
-                        </Card>
+                            </Card>
+                        </Link>
                     ))
                 }
 

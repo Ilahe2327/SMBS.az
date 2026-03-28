@@ -24,7 +24,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-
+      className={cn('',className)}
       {...props}
     />
   )
@@ -33,21 +33,31 @@ function AccordionItem({
 function AccordionTrigger({
   className,
   children,
+  iconClassName,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & {
+  iconClassName: string
+}) {
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+          "group/accordion-trigger relative flex flex-1 items-center font-semibold justify-between data-[state=closed]:rounded-xl data-[state=open]:rounded-t-xl border border-transparent py-2.5 text-left text-sm transition-all outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
           className
         )}
         {...props}
       >
         {children}
-        <Plus data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden !text-white" />
-        <Minus data-slot="accordion-trigger-icon" className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline !text-white" />
+
+        <Plus
+          data-slot="accordion-trigger-icon"
+          className={cn("pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden", iconClassName)}
+        />
+        <Minus
+          data-slot="accordion-trigger-icon"
+          className={cn("pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline", iconClassName)}
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

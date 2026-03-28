@@ -18,8 +18,8 @@ function SuccessfulStudents() {
     return (
         <div className='mb-10'>
             <div className='flex flex-col gap-3 justify-center items-center py-15'>
-                <h1 className='text-4xl md:text-4xl text-gray-900 font-bold text-center'>Uğurlu Tələbələrimiz</h1>
-                <p className='text-[20px] w-[60%] text-gray-600  text-center'>Təlimlərimizi müvəffəqiyyətlə tamamlayaraq sertifikat qazanan professional tələbələrimiz</p>
+                <h1 className='text-3xl lg:text-4xl text-gray-900 font-bold text-center'>Uğurlu Tələbələrimiz</h1>
+                <p className='text-[20px] w-full lg:w-[60%] text-gray-600  text-center'>Təlimlərimizi müvəffəqiyyətlə tamamlayaraq sertifikat qazanan professional tələbələrimiz</p>
             </div>
             <div className='overflow-x-auto lg:overflow-x-hidden'>
                 <table className='w-full mx-auto border-collapse bg-white rounded-2xl shadow-xl overflow-hidden'>

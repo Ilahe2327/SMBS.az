@@ -22,7 +22,7 @@ function AllTrainers() {
         getTrainers().then(setData)
     }, [])
     return (
-        <div className='w-[80%] mx-auto mb-16'>
+        <div className='w-[100%] max-w-[1280px] px-6 mx-auto mb-16'>
             {/* <div className='pt-15'>
                 <Breadcrumb />
             </div> */}
@@ -40,7 +40,7 @@ function AllTrainers() {
                                         <img
                                             src={data.image}
                                             alt="Event cover"
-                                            className="relative z-20 aspect-video h-48 sm:h-56 md:h-80 rounded-t-2xl w-full object-cover object-top overflow-hidden  dark:brightness-40"
+                                            className="relative z-20 aspect-video h-76 sm:h-78 md:h-80 rounded-t-2xl w-full object-cover object-top overflow-hidden  dark:brightness-40"
                                         />
                                         <CardHeader className='text-center'>
                                             <CardTitle className='text-lg'>{data.name}</CardTitle>
