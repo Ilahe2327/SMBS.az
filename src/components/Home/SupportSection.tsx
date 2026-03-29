@@ -39,7 +39,8 @@ function SupportSection() {
 
                         <div className="flex flex-col">
                             <label className="text-gray-700 font-medium mb-1">Telefon nömrəsi</label>
-                            <input type="tel" value={phone} placeholder="Telefon nömrənizi daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"></input>
+                            <input onChange={handlePhone} type="tel" value={phone} placeholder="Telefon nömrənizi daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"></input>
+                            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
                         </div>
 
                         <div className="flex flex-col">

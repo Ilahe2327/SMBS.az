@@ -1,15 +1,10 @@
-import React from 'react'
 import logo from '../../assets/logo.png'
-
-import { Button } from "@/components/ui/button"
 import {
     Sheet,
     SheetClose,
     SheetContent,
     SheetDescription,
-    SheetFooter,
     SheetHeader,
-    SheetTitle,
     SheetTrigger,
 } from "@/components/ui/sheet"
 import { Menu, XIcon } from 'lucide-react'
