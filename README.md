@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
- 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🎓 SM Business School – Redesign Project
 
-Currently, two official plugins are available:
+Bu layihə **SM Business School (https://smbs.az/)** saytının modern UI/UX prinsiplərinə uyğun şəkildə **yenidən dizayn (redesign)** olunmuş versiyasıdır. Layihə tam responsive, performanslı və müasir frontend texnologiyaları ilə hazırlanmışdır.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Texnologiyalar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Layihə aşağıdakı texnologiyalar əsasında hazırlanmışdır:
 
-## Expanding the ESLint configuration
+* ⚛️ React
+* 🟨 JavaScript
+* 🎨 Tailwind CSS v4
+* 📱 Full Responsive Design (Mobile, Tablet, Desktop)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🎯 Layihənin Məqsədi
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Mövcud SM Business School saytının:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* Daha müasir görünüşə gətirilməsi
+* İstifadəçi təcrübəsinin (UX) yaxşılaşdırılması
+* Performans və strukturun optimallaşdırılması
+* Responsiv dizaynın təmin edilməsi
+
+---
+
+## 🧩 Xüsusiyyətlər
+
+* ✅ Tam responsive dizayn
+* ✅ Müasir və minimal UI
+* ✅ Sürətli və optimallaşdırılmış komponentlər
+* ✅ Yenilənmiş səhifə strukturu
+* ✅ Təmiz və oxunaqlı kod bazası
+* ✅ SEO-friendly struktur
+
+---
+
+## 🔐 Admin Panel
+
+Layihə üçün ayrıca **admin panel** nəzərdə tutulmuşdur.
+
+Admin panel vasitəsilə:
+
+* Kontent idarəetməsi
+* Kursların əlavə/yenilənməsi
+* İstifadəçi məlumatlarının idarəsi
+* Saytın ümumi idarə olunması
+
+---
+
+## 🛠️ Quraşdırma və İşə Salma
+
+Layihəni lokalda işə salmaq üçün:
+
+```bash
+# Repository clone et
+git clone <repo-link>
+
+# Qovluğa daxil ol
+cd project-name
+
+# Paketləri yüklə
+npm install
+
+# Development serveri işə sal
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 👨‍💻 Hazırladı
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**Millisoft komandası**
+
+---
