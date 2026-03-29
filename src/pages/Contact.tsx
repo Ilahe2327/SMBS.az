@@ -1,6 +1,5 @@
 import ContactSection from '@/components/Contact/ContactSection'
 import Breadcrumb from '@/components/ui/Breadcrumb'
-import React from 'react'
 
 function Contact() {
     return (

@@ -1,5 +1,4 @@
 import BlogDetailMain from '@/components/Blog/BlogDetailMain'
-import React from 'react'
 
 function BlogDetail() {
     return (

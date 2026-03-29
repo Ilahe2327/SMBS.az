@@ -1,7 +1,6 @@
 import CertificateVerification from '@/components/Students/CertificateVerification'
 import SuccessfulStudents from '@/components/Students/SuccessfulStudents'
 import Breadcrumb from '@/components/ui/Breadcrumb'
-import React from 'react'
 
 function Students() {
   return (

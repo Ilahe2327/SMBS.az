@@ -1,4 +1,3 @@
-import React from 'react'
 import HomeFirstSection from '../components/Home/HomeFirstSection'
 import TrainingsSection from '@/components/Home/TrainingsSection'
 import OurTrainers from '@/components/Home/OurTrainers'
