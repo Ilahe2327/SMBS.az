@@ -1,14 +1,13 @@
 import { getTrainersByID } from '@/api/trainers'
 import type { Trainers } from '@/data/trainers'
-import { Check, Clock } from 'lucide-react'
-import React, { useEffect, useState } from 'react'
+import { Check } from 'lucide-react'
+import  { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { MdAccessTimeFilled } from "react-icons/md";
 function TrainingProgram() {
     const [data, setData] = useState<Trainers | null>(null)
     const { id } = useParams()
     useEffect(() => {
-        getTrainersByID(Number(id)).then(setData)
+        getTrainersByID(Number(id)).then(res=>setData(res ?? null))
     }, [id])
     return (
         <div className='bg-[#F9FAFB] py-30'>

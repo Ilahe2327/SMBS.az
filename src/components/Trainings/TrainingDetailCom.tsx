@@ -1,7 +1,7 @@
 import { getTrainingsById } from '@/api/trainings'
 import type { Training } from '@/data/trainings'
 import { Calendar, Clock } from 'lucide-react'
-import React, { useEffect, useState } from 'react'
+import {useEffect, useState } from 'react'
 import { HiOutlineLocationMarker } from "react-icons/hi";
 import { HiOutlineBriefcase } from "react-icons/hi";
 import { Link, useParams } from 'react-router-dom'
@@ -13,7 +13,7 @@ function TrainingDetailCom() {
     const [data, setData] = useState<Training | null>(null)
     const { id } = useParams()
     useEffect(() => {
-        getTrainingsById(Number(id)).then(setData)
+        getTrainingsById(Number(id)).then(res=>setData(res ?? null))
     }, [id])
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto'>

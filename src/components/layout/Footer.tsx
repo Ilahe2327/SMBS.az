@@ -1,11 +1,7 @@
-import { Facebook, Github, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react'
-import React from 'react'
 import logo from '../../assets/logo.png'
-import { PiTiktokLogo, PiTiktokLogoBold } from 'react-icons/pi'
 import { FaTiktok } from "react-icons/fa";
 import { BsInstagram } from "react-icons/bs";
 import { FaLinkedinIn } from "react-icons/fa";
-
 import { FaFacebookF } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa";
 import { Link } from 'react-router-dom';

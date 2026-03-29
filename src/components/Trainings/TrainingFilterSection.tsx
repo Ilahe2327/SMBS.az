@@ -1,11 +1,9 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Breadcrumb from '../ui/Breadcrumb'
-import { Check, ChevronRight } from 'lucide-react'
 import { FaFilter } from "react-icons/fa6";
 import {
     Select,
     SelectContent,
-    SelectGroup,
     SelectItem,
     SelectTrigger,
     SelectValue,

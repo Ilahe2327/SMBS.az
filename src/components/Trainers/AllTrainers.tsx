@@ -1,25 +1,18 @@
-import Breadcrumb from '../ui/Breadcrumb'
-import React, { useEffect, useState } from 'react'
-import emekhaqqi from '../../assets/telimler/emekhaqqi.png'
-import { Button } from "@/components/ui/button"
-import { PiUsersThree } from "react-icons/pi";
+import  { useEffect, useState } from 'react'
+
 import {
     Card,
-    CardAction,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
-import { ChevronRight, Clock } from 'lucide-react'
-import type { Training } from '@/data/trainings'
 import { getTrainers } from '@/api/trainers';
 import type { Trainers } from '@/data/trainers';
 import { Link } from 'react-router-dom';
 function AllTrainers() {
     const [dataset, setData] = useState<Trainers[] | null>(null)
     useEffect(() => {
-        getTrainers().then(setData)
+        getTrainers().then(res=>setData(res ?? null))
     }, [])
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto mb-16'>

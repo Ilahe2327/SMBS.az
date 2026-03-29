@@ -1,7 +1,3 @@
-import { CreditCard } from 'lucide-react';
-import React from 'react'
-import { FcLock } from "react-icons/fc";
-import { FcPlanner } from "react-icons/fc";
 function OurPolicies() {
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto pb-30'>

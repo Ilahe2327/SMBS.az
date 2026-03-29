@@ -1,4 +1,3 @@
-import React from 'react'
 import { SlEnergy } from "react-icons/sl";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 function MissionVIsion() {

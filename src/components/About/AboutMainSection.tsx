@@ -1,18 +1,7 @@
-import React from 'react'
-import { BiHomeAlt2 } from "react-icons/bi";
-// import aboutMain from '../../assets/about/aboutMain.avif'
-// import aboutMain from '../../assets/about/muhasibatliq.jpg'
 import aboutMain from '../../assets/about/muhasib2.webp'
-// import aboutMain from '../../assets/about/muha.jpeg'
-// import aboutMain from '../../assets/about/muhasib.jpg'
-
-
-import { Check, ChevronRight } from 'lucide-react'
-import { useLocation } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react'
 import Breadcrumb from '../ui/Breadcrumb';
-
 function AboutMainSection() {
-
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto overflow-x-hidden lg:overflow-visible'>
             <div className='pt-15'>
@@ -54,7 +43,6 @@ function AboutMainSection() {
                 </div>
                 <div className='w-full lg:w-1/2 lg:h-[70vh] h-[50vh] overflow-visible shadow-xl  rounded-4xl'>
                     <img src={aboutMain} alt="" className=' w-full h-full rounded-4xl object-cover position-left' />
-                    {/*right div  */}
                 </div>
             </div>
         </div>

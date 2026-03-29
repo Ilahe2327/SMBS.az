@@ -19,7 +19,7 @@ export type CareerAdvice = {
     tips: CareerTip[];
     lastContent?: string;
     lastitems?: string[];
-    // note?: string
+    note?: string
     // lastnote?:string
 };
 

@@ -1,5 +1,4 @@
 import { BadgeCheck } from 'lucide-react';
-import React from 'react'
 import { FiBookOpen } from "react-icons/fi";
 import { PiFlaskBold } from "react-icons/pi";
 function WhoAreWe() {

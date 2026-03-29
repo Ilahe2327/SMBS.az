@@ -1,4 +1,3 @@
-import React from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { Search } from 'lucide-react'
 import { FcNext } from 'react-icons/fc'

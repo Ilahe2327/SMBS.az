@@ -1,5 +1,4 @@
-import React from 'react'
-import { MailIcon, Menu } from 'lucide-react'
+import { MailIcon } from 'lucide-react'
 import logo from '../../assets/logo.png'
 import { FaPhone } from "react-icons/fa";
 import { BsInstagram } from "react-icons/bs";

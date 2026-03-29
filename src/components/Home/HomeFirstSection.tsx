@@ -1,4 +1,3 @@
-import React from 'react'
 import mainImage from '../../assets/HomeMainImage.png'
 import { Link } from 'react-router-dom'
 function HomeFirstSection() {

@@ -2,14 +2,14 @@ import { getTrainings } from '@/api/trainings'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import type { Training } from '@/data/trainings'
 import { ChevronRight, Clock } from 'lucide-react'
-import React, { useEffect, useState } from 'react'
+import  { useEffect, useState } from 'react'
 import { PiUsersThree } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
 
 function AllTrainings() {
     const [dataset, setData] = useState<Training[] | null>(null)
     useEffect(() => {
-        getTrainings().then(setData)
+        getTrainings().then(res=>setData(res ?? null))
     }, [])
     return (
         <div className='w-[100%] max-w-[1280px] px-7 mx-auto '>

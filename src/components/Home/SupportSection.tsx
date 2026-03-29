@@ -6,7 +6,6 @@ function SupportSection() {
     const handlePhone = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value.replace(/[^0-9+]/g, '')
         setPhone(value)
-
         if (value.length < 7 || value.length > 15) {
             setError('Telefon nömrəsi yalnız rəqəmlərdən ibarət olmalıdır (7-15 rəqəm)')
         } else {
@@ -40,7 +39,7 @@ function SupportSection() {
 
                         <div className="flex flex-col">
                             <label className="text-gray-700 font-medium mb-1">Telefon nömrəsi</label>
-                            <input type="tel" placeholder="Telefon nömrənizi daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"></input>
+                            <input type="tel" value={phone} placeholder="Telefon nömrənizi daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"></input>
                         </div>
 
                         <div className="flex flex-col">

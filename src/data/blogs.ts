@@ -12,7 +12,7 @@ export interface Module {
     id: number
     title: string
     content: string
-    items: object
+    items: string[]
     note?: string
 }
 export const blogs: Blogs[] = [

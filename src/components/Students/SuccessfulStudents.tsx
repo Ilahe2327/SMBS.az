@@ -1,19 +1,11 @@
 import { getStudents } from '@/api/studens'
 import type { Student } from '@/data/students'
-import React, { useEffect, useState } from 'react'
-// import {
-//     Table,
-//     TableBody,
-//     TableCaption,
-//     TableCell,
-//     TableHead,
-//     TableHeader,
-//     TableRow,
-// } from "@/components/ui/table"
+import  { useEffect, useState } from 'react'
+
 function SuccessfulStudents() {
     const [students, setStudents] = useState<Student[] | null>(null)
     useEffect(() => {
-        getStudents().then(setStudents)
+        getStudents().then(res=>setStudents(res ?? null))
     }, [])
     return (
         <div className='mb-10'>

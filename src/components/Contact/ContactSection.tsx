@@ -6,8 +6,7 @@ import { BsInstagram } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
 import { FaFacebook } from "react-icons/fa";
 import { IoIosSend } from "react-icons/io";
-import { FiBookOpen } from 'react-icons/fi';
-import { Group, Headset } from 'lucide-react';
+import { Headset } from 'lucide-react';
 import { PiUsersThreeFill } from "react-icons/pi";
 import { FaCalendarAlt } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
@@ -103,7 +102,7 @@ function ContactSection() {
                                             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
                                         </div>
                                         <div className='w-full flex flex-col gap-2'>
-                                            <label for='Mövzu' className='text-gray-900 text-sm'>Mövzu</label>
+                                            <label htmlFor='Mövzu' className='text-gray-900 text-sm'>Mövzu</label>
                                             <select id="Mövzu" name="Mövzu" className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3.5 pl-4'>
                                                 <option value="seçin" selected>Mövzu seçin</option>
                                                 <option value="sual">Ümumi sual</option>
@@ -115,7 +114,7 @@ function ContactSection() {
                                     </div>
                                     <div className='mb-5'>
                                         <label htmlFor="Mesaj" className='text-gray-900 text-sm'>Mesajınız</label>
-                                        <textarea name="Mesaj" id="Mesaj" cols="30" rows="6" placeholder='Mesajınızı ətraflı yazın...' className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3 pl-4 my-1'></textarea>
+                                        <textarea name="Mesaj" id="Mesaj" cols={30} rows={6} placeholder='Mesajınızı ətraflı yazın...' className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3 pl-4 my-1'></textarea>
                                     </div>
                                 </div>
                                 <div className='w-full mt-auto'>

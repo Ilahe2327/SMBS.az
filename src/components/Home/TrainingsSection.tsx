@@ -1,23 +1,20 @@
-import React, { useEffect, useState } from 'react'
-import emekhaqqi from '../../assets/telimler/emekhaqqi.png'
-import { Button } from "@/components/ui/button"
+import { useEffect, useState } from 'react'
+
 import { PiUsersThree } from "react-icons/pi";
 import {
     Card,
-    CardAction,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
 import { ChevronRight, Clock } from 'lucide-react'
-import { getFeaturedTrainings, getTrainings } from '@/api/trainings'
+import { getFeaturedTrainings } from '@/api/trainings'
 import type { Training } from '@/data/trainings'
 import { Link } from 'react-router-dom';
 function TrainingsSection() {
     const [dataset, setData] = useState<Training[] | null>(null)
     useEffect(() => {
-        getFeaturedTrainings().then(setData)
+        getFeaturedTrainings().then(res => setData(res ?? null))
     }, [])
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-10 flex flex-col '>

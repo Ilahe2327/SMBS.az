@@ -1,5 +1,3 @@
-import React from 'react'
-
 function CorporateTrainings() {
     return (
         <div className='w-[100%] max-w-[1280px] px-7 mx-auto'>

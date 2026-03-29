@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
     Card,
     CardDescription,
@@ -8,7 +8,6 @@ import {
 import {
     Pagination,
     PaginationContent,
-    PaginationEllipsis,
     PaginationItem,
     PaginationLink,
     PaginationNext,
@@ -33,7 +32,6 @@ function AllTestimonials() {
                     dataset && dataset.map((data) => (
                         <Link to={`BlogDetail/${data.id}`} key={data.id}>
                             <Card className="relative h-[480px] mx-auto w-full max-w-sm pt-0 border-t-0 border-[rgba(241,241,241,0.2)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
-                                {/* <div className="absolute inset-0 z-30 aspect-video bg-black/15 group-hover:scale-105 transition-transform duration-1000" /> */}
                                 <img
                                     src={data.image}
                                     alt="Event cover"

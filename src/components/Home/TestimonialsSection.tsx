@@ -1,24 +1,19 @@
-import React, { useEffect, useState } from 'react'
-import emekhaqqi from '../../assets/telimler/emekhaqqi.png'
-import { Button } from "@/components/ui/button"
-import { PiUsersThree } from "react-icons/pi";
+import { useEffect, useState } from 'react'
+
 import {
     Card,
-    CardAction,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
 import { Calendar, ChevronRight, Clock } from 'lucide-react'
-import { getFeaturedTrainings, getTrainings } from '@/api/trainings'
 import { getFeaturedBlogs } from '@/api/blogs';
 import type { Blogs } from '@/data/blogs';
 import { Link } from 'react-router-dom';
 function TestimonialsSection() {
     const [dataset, setData] = useState<Blogs[] | null>(null)
     useEffect(() => {
-        getFeaturedBlogs().then(setData)
+        getFeaturedBlogs().then(res=>setData(res ?? null))
     }, [])
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-10 flex flex-col '>

@@ -1,7 +1,7 @@
 import { getBlogByID } from '@/api/blogs'
 import type { Blogs } from '@/data/blogs'
 import { Check } from 'lucide-react'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
 function BlogDetailMain() {
@@ -9,7 +9,7 @@ function BlogDetailMain() {
   const { id } = useParams()
   console.log(id)
   useEffect(() => {
-    getBlogByID(Number(id)).then(setData)
+    getBlogByID(Number(id)).then(res=> setData(res ?? null))
   }, [id])
   return (
     <div className='w-[100%] max-w-[1280px]  px-6 mx-auto mt-10'>
