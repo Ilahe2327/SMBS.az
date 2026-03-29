@@ -56,7 +56,7 @@ function MenuBar() {
                             <hr className="w-full border-white/40 my-2" />
                             <AccordionItem value="item-2" className=''>
                                 <AccordionTrigger iconClassName="!text-white" className='!text-lg !md:text-xl text-white'>Təlimlərimiz</AccordionTrigger>
-                                <AccordionContent className='text-white !ml-5 !p-3 h-auto !text-sm !sm:text-[17px]'>
+                                <AccordionContent className='text-white !ml-5 !p-3 h-auto text-sm sm:text-[17px]'>
                                     <p className=''><SheetClose asChild><Link className='!no-underline text-white hover:!text-blue-300 !font-sanfrancisco ' to={'/Təlimlər'} >Fərdlərə təlimlərimiz</Link></SheetClose></p>
                                     <hr className="w-full py-1 border-white/40" />
                                     <p className=''><SheetClose asChild><Link className='!no-underline text-white hover:!text-blue-300 !font-sanfrancisco ' to={'/Təlimlər'}>Korporativ təlimlər</Link></SheetClose></p>
@@ -64,14 +64,14 @@ function MenuBar() {
                             </AccordionItem>
                             <hr className="w-full border-white/40 my-2" />
                             <AccordionItem value="item-3">
-                                <AccordionTrigger iconClassName="!text-white" className='text-lg md:text-xl text-white'>Təlimçilərimiz</AccordionTrigger>
+                                <AccordionTrigger iconClassName="!text-white" className='!text-lg md:text-xl text-white'>Təlimçilərimiz</AccordionTrigger>
                                 <AccordionContent className='text-white ml-5 p-1 text-sm sm:text-[17px]'>
                                     <p className=''><SheetClose asChild><Link className='!no-underline text-white hover:!text-blue-300 !font-sanfrancisco ' to={'/Təlimçilər'}> Təlimçilər haqqında məlumat</Link></SheetClose></p>
                                 </AccordionContent>
                             </AccordionItem>
                             <hr className="w-full border-white/40 my-2" />
                             <AccordionItem value="item-4">
-                                <AccordionTrigger iconClassName="!text-white" className='text-lg md:text-xl text-white'>Tələbələrimiz</AccordionTrigger>
+                                <AccordionTrigger iconClassName="!text-white" className='!text-lg md:text-xl text-white'>Tələbələrimiz</AccordionTrigger>
                                 <AccordionContent className='text-white hover:text-white h-auto ml-5 p-3 text-sm sm:text-[17px]'>
                                     <p className=''><SheetClose asChild><Link className='!no-underline text-white hover:!text-blue-300 !font-sanfrancisco ' to={'/Tələbələr'}> Sertifikat alan tələbələrin siyahısı</Link></SheetClose></p>
                                     <hr className="w-full py-1 border-white/40" />
@@ -80,14 +80,14 @@ function MenuBar() {
                             </AccordionItem>
                             <hr className="w-full border-white/40 my-2" />
                             <AccordionItem value="item-5">
-                                <AccordionTrigger iconClassName="!text-white" className='text-lg md:text-xl text-white'>Bloq</AccordionTrigger>
+                                <AccordionTrigger iconClassName="!text-white" className='!text-lg md:text-xl text-white'>Bloq</AccordionTrigger>
                                 <AccordionContent className='text-white ml-5 p-1 text-sm sm:text-[17px]'>
                                     <p className=''><SheetClose asChild><Link className='!no-underline text-white hover:!text-blue-300 !font-sanfrancisco ' to={'/Bloglar'}> CEO dostu məqalələr</Link></SheetClose></p>
                                 </AccordionContent>
                             </AccordionItem>
                             <hr className="w-full border-white/40  my-2 " />
                             <AccordionItem value="item-6">
-                                <AccordionTrigger iconClassName="!text-white" className='text-lg md:text-xl text-white'>Əlaqə</AccordionTrigger>
+                                <AccordionTrigger iconClassName="!text-white" className='!text-lg md:text-xl text-white'>Əlaqə</AccordionTrigger>
                                 <AccordionContent className='text-white ml-5 p-1 text-sm sm:text-[17px]'>
                                     <p className=''><SheetClose asChild><Link className='!no-underline text-white hover:!text-blue-300 !font-sanfrancisco ' to={'/Əlaqə'} > Əlaqə formu</Link></SheetClose></p>
                                 </AccordionContent>

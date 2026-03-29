@@ -17,30 +17,32 @@ import { ScrollToTop } from '@/ScrollToTop'
 import BlogDetail from '@/pages/BlogDetail'
 function AppRoutes() {
     return (
-                <ScrollToTop />
-        <Routes>
-            <Route element={<Layout />}>
-                <Route path='/' element={<Home />} />
-                <Route path='/Haqqımızda' element={<About />} />
-                <Route path='/Təlimlər' element={<Trainings />} />
-                <Route path='/TelimDetail/:id' element={<TrainingDetail />} />
-                <Route path='/TelimciDetail/:id' element={<TrainerDetail />} />
-                <Route path='/Təlimçilər' element={<Trainers />} />
-                <Route path='/Tələbələr' element={<Students />} />
-                <Route path='/Bloglar' element={<Blog />} />
+        <>
+            <ScrollToTop />
+            <Routes>
+                <Route element={<Layout />}>
+                    <Route path='/' element={<Home />} />
+                    <Route path='/Haqqımızda' element={<About />} />
+                    <Route path='/Təlimlər' element={<Trainings />} />
+                    <Route path='/TelimDetail/:id' element={<TrainingDetail />} />
+                    <Route path='/TelimciDetail/:id' element={<TrainerDetail />} />
+                    <Route path='/Təlimçilər' element={<Trainers />} />
+                    <Route path='/Tələbələr' element={<Students />} />
+                    <Route path='/Bloglar' element={<Blog />} />
                     <Route path='/BlogDetail/:id' element={<BlogDetail />} />
                     <Route path='/Karyera-Meslehetleri' element={<CareerAdvice />} />
-                <Route path='/Əlaqə' element={<Contact />} />
-            </Route>
+                    <Route path='/Əlaqə' element={<Contact />} />
+                </Route>
 
-            <Route element={<AdminSidebar />}>
-                <Route path='/admin' element={<AdminDashboard />} />
-                <Route path='/admin/trainings' element={<AdminComingSoon title='Təlimlərin idarəetməsi' description='Burada təlimlər əlavə etmək, redaktə etmək və arxivləmək mümkün olacaq.' />} />
-                <Route path='/admin/students' element={<AdminComingSoon title='Tələbələrin idarəetməsi' description='Bu bölmədə tələbə siyahısı, nəticələr və sertifikat nəzarəti yerləşəcək.' />} />
-                <Route path='/admin/trainers' element={<AdminComingSoon title='Təlimçilərin idarəetməsi' description='Təlimçi profilləri və proqram əlaqələndirməsi bu hissəyə əlavə olunacaq.' />} />
-                <Route path='/admin/settings' element={<AdminComingSoon title='Admin ayarları' description='Sistem parametrləri, rollar və icazələr gələcəkdə burada idarə olunacaq.' />} />
-            </Route>
-        </Routes>
+                <Route element={<AdminSidebar />}>
+                    <Route path='/admin' element={<AdminDashboard />} />
+                    <Route path='/admin/trainings' element={<AdminComingSoon title='Təlimlərin idarəetməsi' description='Burada təlimlər əlavə etmək, redaktə etmək və arxivləmək mümkün olacaq.' />} />
+                    <Route path='/admin/students' element={<AdminComingSoon title='Tələbələrin idarəetməsi' description='Bu bölmədə tələbə siyahısı, nəticələr və sertifikat nəzarəti yerləşəcək.' />} />
+                    <Route path='/admin/trainers' element={<AdminComingSoon title='Təlimçilərin idarəetməsi' description='Təlimçi profilləri və proqram əlaqələndirməsi bu hissəyə əlavə olunacaq.' />} />
+                    <Route path='/admin/settings' element={<AdminComingSoon title='Admin ayarları' description='Sistem parametrləri, rollar və icazələr gələcəkdə burada idarə olunacaq.' />} />
+                </Route>
+            </Routes>
+        </>
     )
 }
 
