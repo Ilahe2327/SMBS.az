@@ -2,8 +2,16 @@ import aboutMain from '../../assets/about/muhasib2.webp'
 import { ChevronRight } from 'lucide-react'
 import Breadcrumb from '../ui/Breadcrumb';
 import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react';
+import { getAboutData } from '@/api/about';
+import type { About } from '@/types';
 
 function AboutMainSection() {
+    const [data, setData] = useState<About[] | null>(null)
+    useEffect(() => {
+        getAboutData().then(res => setData(res ?? null))
+        console.log(data)
+    }, [])
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto overflow-x-hidden lg:overflow-visible'>
             <div className='pt-15'>

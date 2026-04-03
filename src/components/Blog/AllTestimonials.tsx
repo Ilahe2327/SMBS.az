@@ -25,6 +25,7 @@ function AllTestimonials() {
     const [dataset, setData] = useState<Blogs[] | null>(null)
     useEffect(() => {
         getBlogs().then(setData)
+        console.log(dataset)
     }, [])
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-20'>
@@ -73,7 +74,7 @@ function AllTestimonials() {
                                                 <span className='mr-3 ml-1 flex items-center gap-2'><Calendar size={16} /> 2026 M03 23</span>
                                                 <span className='mr-3 ml-1 flex items-center gap-2'> <Clock size={16} /> 10 dəqiqə oxu</span>
                                             </div>
-                                            <Link to={`BlogDetail/${data.id}`}>
+                                            <Link to={`/BlogDetail/${data.id}`}>
                                                 <button className='py-2 px-3 flex items-center mt-auto justify-center text-sm text-black/70 gap-2 shadow rounded-lg border cursor-pointer hover:bg-blue-600 hover:text-white'>
                                                     <span>Oxu </span><ChevronRight size={18} />
                                                 </button>

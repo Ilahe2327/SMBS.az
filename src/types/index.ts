@@ -1,3 +1,18 @@
+export interface About {
+    title: "string",
+    content: "string"
+}
+export interface MissionAndVisions {
+    missionAndVisionTitle: "string",
+    missionAndVisionContent: "string",
+    missionAndVisionIcon: "string"
+}
+export interface Policies {
+    policyTitle: "string",
+    policyContent: "string",
+    policyIcon: "string"
+}
+
 export interface Blogs {
     id: number
     image: string
@@ -43,13 +58,13 @@ export type CareerAdvice = {
 
 //*----------------------------
 export interface Student {
-  id: number
-  name: string
-  certificateNumber: string
-  certificateType: string
-  training: string
-  trainingPeriod: string
-  issueDate: string
+    id: number
+    name: string
+    certificateNumber: string
+    certificateType: string
+    training: string
+    trainingPeriod: string
+    issueDate: string
 }
 
 //*----------------------------
@@ -92,6 +107,6 @@ export interface Training {
     format: string
     teacher?: string
     nameTitle?: string
-    tecrube?:string
+    tecrube?: string
     price: number
 }
