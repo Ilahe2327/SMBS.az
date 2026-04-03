@@ -1,7 +1,10 @@
 import { trainers } from "@/data/trainers"
+// import { apiFetch } from "."
+// import type { Trainers } from "@/types"
 
 export const getTrainers = async () => {
     return trainers
+//    return apiFetch<Trainers[]>('/Trainers/GetAll') //! CORS XETasi verdi
 }
 
 export const getFeaturedTrainers = async () => {

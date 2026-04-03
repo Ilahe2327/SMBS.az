@@ -1,27 +1,4 @@
-export type CareerTip = {
-    id: number;
-    order: number;
-    title: string;
-    content: string;
-    items: string[];
-    values?: object[];
-    note?: string
-    // lastContent?:string;
-};
-
-export type CareerAdvice = {
-    id: number;
-    slug: string;
-    category: string;
-    title: string;
-    content: string;
-    description: string;
-    tips: CareerTip[];
-    lastContent?: string;
-    lastitems?: string[];
-    note?: string
-    // lastnote?:string
-};
+import type { CareerAdvice } from "@/types";
 
 export const careerAdviceData: CareerAdvice[] = [
     {

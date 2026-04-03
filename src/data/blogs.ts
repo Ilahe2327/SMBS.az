@@ -1,5 +1,4 @@
-
-
+// import type { Blogs } from "@/types";
 export interface Blogs {
     id: number
     image: string
@@ -8,7 +7,7 @@ export interface Blogs {
     modules?: Module[]
     result?: string
 }
-export interface Module {
+interface Module {
     id: number
     title: string
     content: string
@@ -33,6 +32,7 @@ export const blogs: Blogs[] = [
                     'Mühasibat uçotu və vergi uçotu arasındakı fərqlər',
                     'Maliyyə hesabatlarının hazırlanması: balans, mənfəət və zərər, pul vəsaitlərinin hərəkəti, şəxsi kapital və dəyişikliklər',
                 ],
+                note:'bos',
             },
             {
                 id: 2,
@@ -55,6 +55,8 @@ export const blogs: Blogs[] = [
                     'Vergi Məcəlləsinin Xüsusi Hissəsi: ƏDV, sadələşdirilmiş vergi, mənfəət və gəlir vergisi bəyannamələri üzrə qanunvericilik',
                     'Sosial Sığorta qanunvericiliyi: Sosial Sığorta haqqında Qanun və İcbari Tibbi Sığorta haqqında Qanun',
                 ],
+                note:'bos',
+
             },
             {
                 id: 4,
@@ -94,6 +96,8 @@ export const blogs: Blogs[] = [
                     'Rəhbərliyə və müfəttişlərə dəqiq və şəffaf məlumat təqdim edin',
                     'Səhvinizi gizlətməyin — onu vaxtında düzəltmək daha doğrudur',
                 ],
+                note:'bos',
+
             },
             {
                 id: 7,
@@ -105,6 +109,8 @@ export const blogs: Blogs[] = [
                     'Peşəkar forumlara qoşulun',
                     'PMS, ACCA, CIMA, CPA kimi beynəlxalq sertifikatlara baxın',
                 ],
+                note:'bos',
+
             },
         ],
     },

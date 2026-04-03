@@ -1,19 +1,4 @@
-export interface Trainers {
-    id: number
-    image: string
-    name: string
-    position: string      // "Təlimçi" yazısı
-    description: string
-    modules?: Module[]    // sonra doldurursan
-    videoUrl?: string
-}
-
-export interface Module {
-    id: number
-    title: string
-    description: string
-}
-
+import type { Trainers } from "@/types";
 
 export const trainers: Trainers[] = [
     {

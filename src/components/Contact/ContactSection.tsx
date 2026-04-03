@@ -10,6 +10,8 @@ import { Headset } from 'lucide-react';
 import { PiUsersThreeFill } from "react-icons/pi";
 import { FaCalendarAlt } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
+import { motion } from 'framer-motion'
+
 function ContactSection() {
     const [phone, setPhone] = useState<string>('')
     const [error, setError] = useState<string>('')
@@ -25,11 +27,21 @@ function ContactSection() {
     }
     return (
         <div>
-            <div className='text-center text-3xl lg:text-4xl font-bold mt-15 mb-5 !font-sanfrancisco text-black/85'>
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+                className='text-center text-3xl lg:text-4xl font-bold mt-15 mb-5 !font-sanfrancisco text-black/85'>
                 <h1>Bizimlə Əlaqə</h1>
-            </div>
+            </motion.div>
             <div className='flex flex-col lg:flex-row gap-10 mt-15 p-5 items-stretch mb-25'>
-                <div className='w-full lg:w-[40%] flex flex-col gap-8 '>
+                <motion.div
+                    initial={{ opacity: 0, x: -40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: false }}
+                    className='w-full lg:w-[40%] flex flex-col gap-8 '>
                     {/* left div */}
                     <div className='flex flex-col gap-5 w-full border bg-white/90 border-gray-100 rounded-3xl shadow-xl sm:p-10 p-5  transition-all duration-500  hover:shadow-2xl'>
                         <h2 className='text-left text-xl sm:text-2xl md:text-3xl font-bold mb-5 text-black/90 !font-sanfrancisco'>Əlaqə Məlumatları</h2>
@@ -75,8 +87,13 @@ function ContactSection() {
                             </div>
                         </div>
                     </div>
-                </div>
-                <div className='w-full lg:w-[60%] flex flex-col '>
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, x: 40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: false }}
+                    className='w-full lg:w-[60%] flex flex-col '>
                     {/* right div */}
                     <div className='flex flex-col gap-5 h-full w-full border bg-white/90 border-gray-100 rounded-3xl shadow-xl p-10 transition-all duration-500  hover:shadow-2xl'>
                         <div><h2 className='text-2xl md:text-3xl text-gray-900 font-bold !font-sanfrancisco mb-3'>Mesaj Göndərin</h2>
@@ -125,10 +142,15 @@ function ContactSection() {
                             </form>
                         </div>
                     </div>
-                </div>
+                </motion.div>
             </div>
 
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-40'>
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+                className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-40'>
                 <div className='bg-white border border-gray-100 shadow-xl p-10 flex items-center flex-col gap-5 rounded-4xl group hover:scale-105 hover:shadow-2xl transition-all duration-500'>
                     <div className='bg-gradient-to-br from-blue-800 to-green-700  p-5.5 rounded-xl shadow-xl  group-hover:scale-110 hover:from-blue-700 hover:to-green-700 hover:shadow-2xl transition-all duration-500'>
                         <Headset size={25} className='text-white font-black' /></div>
@@ -162,7 +184,7 @@ function ContactSection() {
                     </div>
                 </div>
 
-            </div>
+            </motion.div>
 
         </div >
     )

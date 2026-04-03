@@ -1,12 +1,25 @@
+import { motion } from 'framer-motion'
+
 function CorporateTrainings() {
+
     return (
         <div className='w-[100%] max-w-[1280px] px-7 mx-auto'>
             <div className='flex flex-col bg-white/90 w-full p-7 my-15 shadow-2xl items-center rounded-3xl'>
-                <div className='flex flex-col gap-4 mt-4 items-center justify-center'>
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                    className='flex flex-col gap-4 mt-4 items-center justify-center'>
                     <h1 className='text-2xl lg:text-3xl font-semibold text-gray-800'>Korporativ təlimlərimiz </h1>
                     <p className='text-md lg:text-lg text-gray-500 w-full mx-auto text-center'>Şirkətinizin ehtiyaclarına uyğun xüsusi hazırlanmış təlim proqramları</p>
-                </div>
-                <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10'>
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                    className='grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10'>
                     {/* <div className='relative'> */}
                     <div className=' flex items-start gap-6'>
                         <div className='hidden sm:flex flex-col items-center'>
@@ -48,7 +61,7 @@ function CorporateTrainings() {
                         </div>
                     </div>
                     {/* </div> */}
-                </div>
+                </motion.div>
             </div>
         </div>
     )

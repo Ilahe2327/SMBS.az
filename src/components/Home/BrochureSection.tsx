@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 
 function BrochureSection() {
     const [phone, setPhone] = useState<string>('')
@@ -15,11 +16,21 @@ function BrochureSection() {
     }
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto my-20'>
-            <div className='w-full flex items-center justify-center text-4xl font-bold text-black/90 mt-30 mb-10'>
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+                className='w-full flex items-center justify-center text-4xl font-bold text-black/90 mt-30 mb-10'>
                 <h1>Təlim proqramlarını yüklə</h1>
-            </div>
+            </motion.div>
             <div className='w-full flex md:flex-row flex-col gap-5 '>
-                <div className='md:w-3/5 w-full border-[rgba(226,232,240,0.4)] shadow-xl p-8 rounded-2xl'>
+                <motion.div
+                    initial={{ opacity: 0, x: -40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                    className='md:w-3/5 w-full border-[rgba(226,232,240,0.4)] shadow-xl p-8 rounded-2xl'>
                     {/* left */}
                     <form action="" className='w-full flex flex-col gap-5'>
                         <div className='flex flex-col gap-2'>
@@ -50,12 +61,17 @@ function BrochureSection() {
                             </button>
                         </div>
                     </form>
-                </div>
-                <div className='w-full md:w-2/5 text-2xl md:text-3xl text-center hidden  sm:flex items-center rounded-2xl' style={{
-                    background: 'linear-gradient(140deg,rgba(28, 49, 94, 1) 23%, rgba(27, 56, 140, 1) 49%, rgba(28, 49, 94, 1) 76%, rgba(28, 49, 94, 1) 100%'
-                }}>
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, x: 40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                    className='w-full md:w-2/5 text-2xl md:text-3xl text-center hidden  sm:flex items-center rounded-2xl' style={{
+                        background: 'linear-gradient(140deg,rgba(28, 49, 94, 1) 23%, rgba(27, 56, 140, 1) 49%, rgba(28, 49, 94, 1) 76%, rgba(28, 49, 94, 1) 100%'
+                    }}>
                     <h1 className='w-full text-white font-bold'>SMBusiness</h1>
-                </div>
+                </motion.div>
             </div>
         </div>
     )

@@ -1,13 +1,25 @@
 import { BadgeCheck } from 'lucide-react';
 import { FiBookOpen } from "react-icons/fi";
 import { PiFlaskBold } from "react-icons/pi";
+import { motion } from 'framer-motion'
+
 function WhoAreWe() {
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto'>
-            <div className='text-center text-3xl md:text-4xl font-bold mt-28 mb-5 text-black/90'>
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+                className='text-center text-3xl md:text-4xl font-bold mt-28 mb-5 text-black/90'>
                 <h1>Biz Kimik?</h1>
-            </div>
-            <div className='w-full mx-auto mt-2 shadow-2xl rounded-4xl border-t-0 bg-white/80 p-10'>
+            </motion.div>
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+                className='w-full mx-auto mt-2 shadow-2xl rounded-4xl border-t-0 bg-white/80 p-10'>
                 <div className='flex flex-col w-[80%] mx-auto text-center text-gray-700 gap-5  font-sanfrancisco text-lg'>
                     <p>SM Business School-Azərbaycanın aparıcı konsaltinq mərkəzlərindən biri olan SM Consultingin real iş təcrübəsi əsasında formalaşmış peşəkar biznes təhsil akademiyasıdır.</p>
                     <p>2014-cü ildən etibarən biz mühasibatlıq, vergi uçotu, insan resurslarının idarə olunması (HR) və audit sahəsində ixtisaslaşmış mütəxəssislər hazırlayırıq. 2025-ci ildən akademiya müstəqil qurum kimi fəaliyyət göstərir və tələbələrə yüksək keyfiyyətli, praktiki təlimlərlə, həmçinin təcrübə və işlə təmin olunmaq imkanı təqdim edir.</p>
@@ -35,7 +47,7 @@ function WhoAreWe() {
                         <p className='text-gray-700 text-md'>Kursu uğurla bitirən hər tələbəyə tanınmış sertifikat təqdim edilir.</p>
                     </div>
                 </div>
-            </div>
+            </motion.div>
         </div>
     )
 }

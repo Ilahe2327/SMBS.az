@@ -1,13 +1,15 @@
 import { getTrainersByID } from '@/api/trainers'
-import type { Trainers } from '@/data/trainers'
+import type { Trainers } from '@/types'
 import { Check } from 'lucide-react'
-import  { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { Skeleton } from '../ui/skeleton'
 function TrainingProgram() {
+    const [loading, setLoading] = useState(false)
     const [data, setData] = useState<Trainers | null>(null)
     const { id } = useParams()
     useEffect(() => {
-        getTrainersByID(Number(id)).then(res=>setData(res ?? null))
+        getTrainersByID(Number(id)).then(res => setData(res ?? null))
     }, [id])
     return (
         <div className='bg-[#F9FAFB] py-30'>
@@ -17,7 +19,15 @@ function TrainingProgram() {
                     <div className='lg:w-[30%] md:w-[50%] w-full'>
                         <h2 className='text-3xl text-gray-900 font-bold text-center'>Təlimdən Qısa Video</h2>
                         {/* <video src={data?.videoUrl} className='w-full h-full bg-gray-100'></video> */}
-                        <img src={data?.image} alt="" className='rounded-xl mt-8 w-full max-h-[calc(100vh-50px)] mx-auto md:h-full md:w-full object-cover' style={{ backgroundPosition: 'top' }} />
+
+                        {
+                            loading ? (
+                                <Skeleton className='rounded-xl mt-8 w-full max-h-[calc(100vh-50px)] mx-auto md:h-full md:w-full' />
+                            ) : (
+                                <img src={data?.image} alt="" className='rounded-xl mt-8 w-full max-h-[calc(100vh-50px)] mx-auto md:h-full md:w-full object-cover' style={{ backgroundPosition: 'top' }} />
+                            )
+                        }
+
                     </div>
 
 

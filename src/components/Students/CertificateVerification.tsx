@@ -21,8 +21,8 @@ function CertificateVerification() {
                             </div>
 
                         </div>
-                        <div className='w-full flex  justify-center items-center gap-4 bg-gradient-to-br from-blue-700 to-green-600 p-3 rounded-3xl text-white'>
-                            <button>Təsdiqlə və Yüklə</button> <FcNext color='white' />
+                        <div className='w-full flex  justify-center items-center gap-4 bg-gradient-to-r from-blue-800 to-green-800 p-3 rounded-3xl text-white hover:-translate-y-1 duration-500 transition-all cursor-pointer'>
+                            <button className='cursor-pointer'>Təsdiqlə və Yüklə</button> <FcNext color='white' />
                         </div>
                     </form>
                 </div>

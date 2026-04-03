@@ -1,24 +1,4 @@
-export interface Training {
-    id: number
-    image?: string
-    title: string
-    description: string
-    duration: string
-    groupSize: string
-    language: string
-    address: string
-    jobOpportunity?: string
-    sertifikat?: string
-    schedule: string
-    topics: string
-    category: string
-    format: string
-    teacher?: string
-    nameTitle?: string
-    tecrube?:string
-    price: number
-}
-
+import type { Training } from "@/types";
 
 export const trainings: Training[] = [
     {

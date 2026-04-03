@@ -1,12 +1,4 @@
-export interface Student {
-  id: number
-  name: string
-  certificateNumber: string
-  certificateType: string
-  training: string
-  trainingPeriod: string
-  issueDate: string
-}
+import type { Student } from "@/types";
 
 export const students: Student[] = [
   {
