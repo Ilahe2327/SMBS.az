@@ -1,112 +1,141 @@
 export interface About {
-    title: "string",
-    content: "string"
+    title: string,
+    content: string
 }
 export interface MissionAndVisions {
-    missionAndVisionTitle: "string",
-    missionAndVisionContent: "string",
-    missionAndVisionIcon: "string"
+    missionAndVisionTitle: string,
+    missionAndVisionContent: string,
+    missionAndVisionIcon: string
 }
 export interface Policies {
-    policyTitle: "string",
-    policyContent: "string",
-    policyIcon: "string"
+    policyTitle: string,
+    policyContent: string,
+    policyIcon: string
 }
 
 export interface Blogs {
-    id: number
-    image: string
-    title: string
-    description: string
-    modules?: Module[]
-    result?: string
+    blogTitle: string
+    blogDescription: string
+    result: string
+    blogImage: string
+    blogModules: string
 }
-interface Module {
-    id: number
-    title: string
-    content: string
-    items: string[]
-    note?: string
-}
+// interface Module {
+//     id: number
+//     title: string
+//     content: string
+//     items: string[]
+//     note?: string
+// }
 
 //*----------------------------
 
-export type CareerTip = {
-    id: number;
-    order: number;
-    title: string;
-    content: string;
-    items: string[];
-    values?: object[];
-    note?: string
-    // lastContent?:string;
-};
+// export type CareerTip = {
+//     id: number;
+//     order: number;
+//     title: string;
+//     content: string;
+//     items: string[];
+//     values?: object[];
+//     note?: string
+//     // lastContent?:string;
+// };
 
-export type CareerAdvice = {
-    id: number;
-    slug: string;
-    category: string;
-    title: string;
-    content: string;
-    description: string;
-    tips: CareerTip[];
-    lastContent?: string;
-    lastitems?: string[];
-    note?: string
-    // lastnote?:string
-};
+// export type CareerAdvice = {
+//     id: number;
+//     slug: string;
+//     category: string;
+//     title: string;
+//     content: string;
+//     description: string;
+//     tips: CareerTip[];
+//     lastContent?: string;
+//     lastitems?: string[];
+//     note?: string
+//     // lastnote?:string
+// };
 
+export interface CareerAdvice {
+    id: number
+    title: string
+    description: string
+    content: string
+    created: string
+    duration: string
+}
 //*----------------------------
 export interface Student {
-    id: number
-    name: string
-    certificateNumber: string
-    certificateType: string
-    training: string
-    trainingPeriod: string
-    issueDate: string
+    studentNameAndSurname: string,
+    studentCertificateNumber: string,
+    studentCertificateType: string,
+    studentCertificateTraining: string,
+    studentTrainingTime: string,
+    studentCertificateGivingTime: string
 }
 
 //*----------------------------
 
-
+// export interface Trainers {
+//     id: number
+//     image: string
+//     name: string
+//     position: string      // "Təlimçi" yazısı
+//     description: string
+//     modules?: Module[]    // sonra doldurursan
+//     videoUrl?: string
+// }
 export interface Trainers {
-    id: number
-    image: string
-    name: string
-    position: string      // "Təlimçi" yazısı
-    description: string
-    modules?: Module[]    // sonra doldurursan
-    videoUrl?: string
+    trainerId: number
+    trainerNameAndSurname: string
+    trainerDescription: string
+    trainerImgUrl: string
+    trainerTrainingVideoUrl: string
+    trainerTrainingPrograms: string
 }
-
-interface Module {
-    id: number
-    title: string
-    content: string
-    items: string[]
-    note?: string
-}
+// interface Module {
+//     id: number
+//     title: string
+//     content: string
+//     items: string[]
+//     note?: string
+// }
 
 //*----------------------------
+
+// export interface Training {
+//     id: number
+//     image?: string
+//     title: string
+//     description: string
+//     duration: string
+//     groupSize: string
+//     language: string
+//     address: string
+//     jobOpportunity?: string
+//     sertifikat?: string
+//     schedule: string
+//     topics: string
+//     category: string
+//     format: string
+//     teacher?: string
+//     nameTitle?: string
+//     tecrube?: string
+//     price: number
+// }
 
 export interface Training {
-    id: number
-    image?: string
-    title: string
-    description: string
-    duration: string
-    groupSize: string
-    language: string
-    address: string
-    jobOpportunity?: string
-    sertifikat?: string
-    schedule: string
-    topics: string
-    category: string
-    format: string
-    teacher?: string
-    nameTitle?: string
-    tecrube?: string
-    price: number
+    trainingId:number
+    trainingTitle: string,
+    trainingDescription: string,
+    trainingDuration: string,
+    trainingGroupSize: string,
+    trainingLanguage: string,
+    trainingImage: boolean | string,
+    trainingAbout: string,
+    trainingCoveredTopics: string,
+    trainingSchedule: string,
+    trainingAddress: string,
+    trainingWorkOpportunity: string,
+    trainingFormat: string,
+    trainingPrice: number
 }

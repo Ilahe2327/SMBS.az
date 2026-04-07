@@ -1,12 +1,14 @@
 import { getStudents } from '@/api/studens'
-import type { Student } from '@/data/students'
-import  { useEffect, useState } from 'react'
+// import type { Student } from '@/data/students'
+import { useFetch } from '@/hooks/useFetch'
+// import { useEffect, useState } from 'react'
 
 function SuccessfulStudents() {
-    const [students, setStudents] = useState<Student[] | null>(null)
-    useEffect(() => {
-        getStudents().then(res=>setStudents(res ?? null))
-    }, [])
+    // const [students, setStudents] = useState<Student[] | null>(null)
+    // useEffect(() => {
+    //     getStudents().then(res=>setStudents(res ?? null))
+    // }, [])
+    const { data, error, loading } = useFetch(getStudents)
     return (
         <div className='mb-10'>
             <div className='flex flex-col gap-3 justify-center items-center py-15'>
@@ -28,15 +30,15 @@ function SuccessfulStudents() {
                     </thead>
                     <tbody>
                         {
-                            students && students.map((s) => (
-                                <tr key={s.id} className='hover:bg-muted/50 transition font-sanfrancisco text-slate-700'>
-                                    <td className="px-4 py-3 font-medium">{s.id}</td>
-                                    <td className='px-4 py-3 '>{s.name}</td>
-                                    <td className='px-4 py-3 '>{s.certificateNumber}</td>
-                                    <td className='px-4 py-3'>{s.certificateType}</td>
-                                    <td className='px-4 py-3'>{s.training}</td>
-                                    <td className='px-4 py-3'>{s.trainingPeriod}</td>
-                                    <td className='px-4 py-3'>{s.issueDate}</td>
+                            data && data.map((s,index) => (
+                                <tr key={index} className='hover:bg-muted/50 transition font-sanfrancisco text-slate-700'>
+                                    <td className="px-4 py-3 font-medium">{index + 1}</td>
+                                    <td className='px-4 py-3 '>{s.studentNameAndSurname}</td>
+                                    <td className='px-4 py-3 '>{s.studentCertificateNumber}</td>
+                                    <td className='px-4 py-3'>{s.studentCertificateType}</td>
+                                    <td className='px-4 py-3'>{s.studentCertificateTraining}</td>
+                                    <td className='px-4 py-3'>{s.studentTrainingTime}</td>
+                                    <td className='px-4 py-3'>{s.studentCertificateGivingTime}</td>
                                 </tr>
                             ))
                         }

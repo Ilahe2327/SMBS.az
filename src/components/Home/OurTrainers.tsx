@@ -10,13 +10,15 @@ import type { Trainers } from '@/types';
 import { Skeleton } from '../ui/skeleton';
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom';
+import { useFetch } from '@/hooks/useFetch';
 
 function OurTrainers() {
-    const [loading, setLoading] = useState(false)
-    const [dataset, setData] = useState<Trainers[] | null>(null)
-    useEffect(() => {
-        getFeaturedTrainers().then(res => setData(res ?? null))
-    }, [])
+    // const [loading, setLoading] = useState(false)
+    // const [dataset, setData] = useState<Trainers[] | null>(null)
+    // useEffect(() => {
+    //     getFeaturedTrainers().then(res => setData(res ?? null))
+    // }, [])
+    const { data, error, loading } = useFetch(getFeaturedTrainers)
     return (
         <div className='w-full max-w-320 px-6 mx-auto mt-20 flex flex-col'>
 
@@ -59,18 +61,18 @@ function OurTrainers() {
                         )))
                         :
                         (
-                            dataset && dataset.map((data) => (
-                                <Card key={data.id} className="relative mx-auto w-full h-[400px] max-w-sm pt-0 border-t-0 border-[rgba(226,232,240,0.4)] shadow-xl cursor-pointer">
+                            data && data.map((d) => (
+                                <Card key={d.trainerId} className="relative mx-auto w-full h-[400px] max-w-sm pt-0 border-t-0 border-[rgba(226,232,240,0.4)] shadow-xl cursor-pointer">
                                     {/* <div className="absolute inset-0 h-48 sm:h-56 md:h-80 z-30 aspect-video bg-black/15" /> */}
                                     <img
-                                        src={data.image}
+                                        src={d.trainerImgUrl}
                                         alt="Event cover"
                                         className="relative z-20 aspect-video h-76 sm:h-78 md:h-80 rounded-t-2xl w-full object-cover object-top overflow-hidden  dark:brightness-40"
                                     />
                                     <CardHeader className='text-center'>
-                                        <CardTitle className='text-[16px] font-medium font-body'>{data.name}</CardTitle>
+                                        <CardTitle className='text-[16px] font-medium font-body'>{d.trainerNameAndSurname}</CardTitle>
                                         <CardDescription>
-                                            {data.position}
+                                            Təlimçi
                                         </CardDescription>
                                     </CardHeader>
 

@@ -4,8 +4,12 @@ import { apiFetch } from "."
 // import Blog from "@/pages/Blog"
 
 export const getBlogs = async () => {
-    apiFetch<Blogs[]>('/Blogs')
-    return blogs
+    const res = await apiFetch<Blogs[]>('/Blogs')
+    if (res.length === 0) {
+        return blogs
+    }else{
+        return res
+    }
 }
 
 export const getFeaturedBlogs = async () => {
@@ -15,3 +19,4 @@ export const getFeaturedBlogs = async () => {
 export const getBlogByID = async (id: number) => {
     return blogs.find(b => b.id === id)
 }
+

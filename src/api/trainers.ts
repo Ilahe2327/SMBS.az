@@ -1,16 +1,17 @@
-import { trainers } from "@/data/trainers"
-// import { apiFetch } from "."
-// import type { Trainers } from "@/types"
+// import { trainers } from "@/data/trainers"
+import { apiFetch } from "."
+import type { Trainers } from "@/types"
 
 export const getTrainers = async () => {
-    return trainers
-//    return apiFetch<Trainers[]>('/Trainers/GetAll') //! CORS XETasi verdi
+    // return trainers
+    return apiFetch<Trainers[]>('/Trainers/GetAll')
 }
 
 export const getFeaturedTrainers = async () => {
-    return trainers.slice(0, 4)
+    // return trainers.slice(0, 4)
+    return (await apiFetch<Trainers[]>('/Trainers/GetAll')).slice(0, 4)
 }
-
 export const getTrainersByID = async (id: number) => {
-    return trainers.find(t => t.id === id)
+    // return trainers.find(t => t.id === id)
+    return apiFetch<Trainers>(`/Trainers/GetById/${id}`)
 }

@@ -40,7 +40,6 @@ function NotFoundPage() {
                         <Home size={20} className='group-hover:rotate-12 transition-transform duration-300' />
                         Ana Səhifə
                     </Link>
-
                             <style>{`
                                 @keyframes pulse-slow {
                                     0%, 100% { opacity: 1; }

@@ -4,6 +4,8 @@ import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Skeleton } from '../ui/skeleton'
+import { useFetch } from '@/hooks/useFetch'
+import { getTrainingsById } from '@/api/trainings'
 function TrainingProgram() {
     const [loading, setLoading] = useState(false)
     const [data, setData] = useState<Trainers | null>(null)
@@ -11,6 +13,7 @@ function TrainingProgram() {
     useEffect(() => {
         getTrainersByID(Number(id)).then(res => setData(res ?? null))
     }, [id])
+    // const { data, error, loading } = useFetch(() => getTrainingsById(Number(id)))
     return (
         <div className='bg-[#F9FAFB] py-30'>
             <div className='w-[100%] max-w-[1280px] px-6 mx-auto '>

@@ -13,13 +13,15 @@ import { Link } from 'react-router-dom';
 import type { Training } from '@/types';
 import { Skeleton } from '../ui/skeleton';
 import { motion } from 'framer-motion'
+import { useFetch } from '@/hooks/useFetch';
 function TrainingsSection() {
-    const [loading, setLoading] = useState(false);
+    // const [loading, setLoading] = useState(false);
 
-    const [dataset, setData] = useState<Training[] | null>(null)
-    useEffect(() => {
-        getFeaturedTrainings().then(res => setData(res ?? null))
-    }, [])
+    // const [dataset, setData] = useState<Training[] | null>(null)
+    // useEffect(() => {
+    //     getFeaturedTrainings().then(res => setData(res ?? null))
+    // }, [])
+    const {data,error,loading} = useFetch(getFeaturedTrainings)
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-10 flex flex-col '>
 
@@ -62,25 +64,25 @@ function TrainingsSection() {
                     )
                         :
                         (
-                            dataset && dataset.map((data) => (
-                                <Card key={data.id} className="relative mx-auto w-full max-w-sm pt-0 border-t-0 border-[rgba(226,232,240,0.3)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
+                            data && data.map((d) => (
+                                <Card key={d.trainingId} className="relative mx-auto w-full max-w-sm pt-0 border-t-0 border-[rgba(226,232,240,0.3)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
                                     <div className="absolute inset-0 z-30 aspect-video bg-black/15 group-hover:scale-105 transition-transform duration-1000" />
                                     <img
-                                        src={data.image}
+                                        src={d.trainingImage}
                                         alt="Event cover"
                                         className="relative z-20 aspect-video w-full object-cover  dark:brightness-40 group-hover:scale-105 transition-transform duration-1000"
                                     />
                                     <CardHeader >
-                                        <CardTitle className='text-xl py-3 group-hover:text-zinc-700 duration-800 font-sanfrancisco font-semibold tracking-tight text-zinc-900 '>{data.title}</CardTitle>
+                                        <CardTitle className='text-xl py-3 group-hover:text-zinc-700 duration-800 font-sanfrancisco font-semibold tracking-tight text-zinc-900 '>{d.trainingTitle}</CardTitle>
                                         <CardDescription>
-                                            {data.description}
+                                            {d.trainingDescription}
                                             <div className='flex items-center my-3'>
-                                                <Clock size={15} /><span className='mr-7 ml-1'>{data.duration}</span>
-                                                <PiUsersThree size={19} className='mr-2' /> <span >{data.groupSize}</span>
+                                                <Clock size={15} /><span className='mr-7 ml-1'>{d.trainingDuration}</span>
+                                                <PiUsersThree size={19} className='mr-2' /> <span >{d.trainingGroupSize}</span>
                                             </div>
                                         </CardDescription>
                                         <div>
-                                            <Link to={`/TelimDetail/${data.id}`}><button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-2.5 px-4 flex items-center mt-auto justify-center text-md text-white gap-3 rounded-xl cursor-pointer'>
+                                            <Link to={`/TelimDetail/${d.trainingId}`}><button className='w-full mx-auto bg-gradient-to-br from-blue-800 to-green-700 py-2.5 px-4 flex items-center mt-auto justify-center text-md text-white gap-3 rounded-xl cursor-pointer'>
                                                 <span>Ətraflı </span><ChevronRight size={20} />
                                             </button></Link>
                                         </div>
