@@ -14,11 +14,16 @@ export interface Policies {
 }
 
 export interface Blogs {
+    blogId: number
     blogTitle: string
     blogDescription: string
     result: string
     blogImage: string
     blogModules: string
+}
+export interface BlogModules {
+    blogModuleBlogId: number
+    blogModuleContent: string
 }
 // interface Module {
 //     id: number
@@ -124,7 +129,7 @@ export interface Trainers {
 // }
 
 export interface Training {
-    trainingId:number
+    trainingId: number
     trainingTitle: string,
     trainingDescription: string,
     trainingDuration: string,
@@ -137,5 +142,44 @@ export interface Training {
     trainingAddress: string,
     trainingWorkOpportunity: string,
     trainingFormat: string,
-    trainingPrice: number
+    trainingPrice: number,
+    trainingTeacher: string,
+    trainingTeacherCertificate: string
+}
+
+export interface TrainingPrograms {
+    trainingProgramId: number,
+    trainingProgramTitle: string,
+    trainingProgramDescription: string,
+    trainingProgramTrainerId: number
+}
+
+export interface ProgramDownloading {
+    programDownloadingName: string,
+    programDownloadingSurname: string,
+    programDownloadingEmail: string,
+    programDownloadingBrochureTitle: string,
+    programDownloadingPhoneNumber: string
+}
+
+export interface Applyments {
+    nameAndSurname: string,
+    phoneNumber: string,
+    email: string,
+    trainingName: string,
+    type: number
+}
+
+export interface Contacts {
+    contactPhoneNumber: string,
+    contactEmail: string,
+    contactLocation: string
+}
+
+export interface Message {
+    messageNameAndSurname: string,
+    messageEmail: string,
+    messagePhoneNumber: string,
+    messageSubject: string,
+    messageContent: string
 }

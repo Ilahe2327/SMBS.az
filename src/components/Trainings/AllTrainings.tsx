@@ -1,21 +1,32 @@
 import { getTrainings } from '@/api/trainings'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import type { Training } from '@/types'
 import { ChevronRight, Clock } from 'lucide-react'
-import { useEffect, useState } from 'react'
 import { PiUsersThree } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
 import { Skeleton } from '../ui/skeleton'
 import { motion } from 'framer-motion'
 import { useFetch } from '@/hooks/useFetch'
+import type { Filters } from '@/pages/Trainings'
 
-function AllTrainings() {
-    // const [loading, setLoading] = useState(false)
-    // const [dataset, setData] = useState<Training[] | null>(null)
-    // useEffect(() => {
-    //     getTrainings().then(res => setData(res ?? null))
-    // }, [])
-    const { data, error, loading } = useFetch(getTrainings)
+
+interface AllTrainingsProps {
+    filters: Filters
+}
+
+function AllTrainings({ filters }: AllTrainingsProps) {
+    const { data, loading } = useFetch(getTrainings)
+    const filteredData = data?.filter(item => {
+        const matchName = !filters.programName ||
+            item.trainingTitle === filters.programName
+        const matchDuration = !filters.duration ||
+            item.trainingDuration === filters.duration
+        const matchFormat = !filters.format ||
+            item.trainingFormat === filters.format
+        const matchPrice = !filters.price ||
+            String(item.trainingPrice) === filters.price
+
+        return matchName && matchDuration && matchFormat && matchFormat && matchPrice
+    })
     return (
         <div className='w-[100%] max-w-[1280px] px-7 mx-auto '>
             <div>
@@ -47,8 +58,7 @@ function AllTrainings() {
                                 </Card>
                             ))
                         ) : (
-
-                            data && data.map((d, index) => (
+                            filteredData && filteredData.map((d, index) => (
                                 <Card key={index} className="relative mx-auto w-full max-w-sm pt-0 border-t-0 border-[rgba(226,232,240,0.3)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
                                     <div className="absolute inset-0 z-30 aspect-video bg-black/15 group-hover:scale-105 transition-transform duration-1000" />
                                     <img

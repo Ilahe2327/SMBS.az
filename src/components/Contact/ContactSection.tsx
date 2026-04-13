@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { FaLocationDot } from "react-icons/fa6";
 import { FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
@@ -11,18 +11,33 @@ import { PiUsersThreeFill } from "react-icons/pi";
 import { FaCalendarAlt } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
 import { motion } from 'framer-motion'
+import { usePost } from '@/hooks/usePost';
+import { getContact, postContactMessage } from '@/api/contact';
+import { useFetch } from '@/hooks/useFetch';
+import { toast } from 'sonner';
 
 function ContactSection() {
-    const [phone, setPhone] = useState<string>('')
     const [error, setError] = useState<string>('')
-    const handlePhone = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value.replace(/[^0-9+]/g, '')
-        setPhone(value)
-
-        if (value.length < 7 || value.length > 15) {
+    const { submit, success } = usePost(postContactMessage)
+    const { data } = useFetch(getContact)
+    const [formData, setFormData] = useState({
+        messageNameAndSurname: '',
+        messageEmail: "",
+        messagePhoneNumber: "",
+        messageSubject: "",
+        messageContent: ""
+    })
+    const handleSubmit = async () => {
+        if (formData.messagePhoneNumber.length < 7 || formData.messagePhoneNumber.length > 15) {
             setError('Telefon nömrəsi yalnız rəqəmlərdən ibarət olmalıdır (7-15 rəqəm)')
+            return
+        }
+        setError('')
+        await submit(formData)
+        if (success) {
+            toast.success('Müraciətiniz uğurla göndərildi!')
         } else {
-            setError('')
+            toast.error('Xəta baş verdi, yenidən cəhd edin!')
         }
     }
     return (
@@ -50,7 +65,10 @@ function ContactSection() {
                                 <FaLocationDot size={18} className='text-white font-black' /></div>
                             <div>
                                 <h2 className='font-bold text-md'>Ünvan</h2>
-                                <p className='text-gray-700 text-md'>Bakı şəhəri, Nərimanov rayonu, Əhməd Rəcəbli, 156, Aynalı Plaza, 2-ci mərtəbə</p>
+                                <p className='text-gray-700 text-md'>{data?.map((d: any) => (
+                                    <>{d.contactLocation}</>
+                                ))}</p>
+                                {/* <p className='text-gray-700 text-md'>Bakı şəhəri, Nərimanov rayonu, Əhməd Rəcəbli, 156, Aynalı Plaza, 2-ci mərtəbə</p> */}
                             </div>
                         </div>
                         <div className='flex items-start gap-3 bg-slate-50 p-4 rounded-2xl'>
@@ -58,7 +76,12 @@ function ContactSection() {
                                 <FaPhoneAlt size={18} className='text-white font-black' /></div>
                             <div>
                                 <h2 className='font-bold text-md'>Telefon</h2>
-                                <p className='text-gray-700 text-md'>+994 50 263 11 97</p>
+                                <p className='text-gray-700 text-md'>
+                                    {data?.map((d: any) => (
+                                        <>{d.contactPhoneNumber}</>
+                                    ))}
+                                </p>
+                                {/* <p className='text-gray-700 text-md'>+994 50 263 11 97</p> */}
                             </div>
                         </div>
                         <div className='flex gap-3 items-start bg-slate-50 p-4 rounded-2xl'>
@@ -66,7 +89,10 @@ function ContactSection() {
                                 <MdEmail size={18} className='text-white font-black' /></div>
                             <div>
                                 <h2 className='font-bold text-md'>Email</h2>
-                                <p className='text-gray-700 text-md'>smbs.workspace@gmail.com</p>
+                                <p className='text-gray-700 text-md'>  {data?.map((d: any) => (
+                                    <>{d.contactEmail}</>
+                                ))}</p>
+                                {/* <p className='text-gray-700 text-md'>smbs.workspace@gmail.com</p> */}
                             </div>
                         </div>
                     </div>
@@ -105,22 +131,22 @@ function ContactSection() {
                                     <div className='flex flex-col md:flex-row gap-4'>
                                         <div className='w-full flex flex-col gap-2'>
                                             <label htmlFor="name" className='text-gray-900 text-sm'>Ad Soyad</label>
-                                            <input type="text" required name="" id="name" placeholder='Adınızı daxil edin...' className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3 pl-4' />
+                                            <input value={formData.messageNameAndSurname} onChange={(e) => setFormData(prev => ({ ...prev, messageNameAndSurname: e.target.value }))} type="text" required name="" id="name" placeholder='Adınızı daxil edin...' className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3 pl-4' />
                                         </div>
                                         <div className='w-full flex flex-col gap-2'>
                                             <label htmlFor="email" className='text-gray-900 text-sm'>Email</label>
-                                            <input type="email" required name="" id="email" placeholder='email@example.com' className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3 pl-4' />
+                                            <input value={formData.messageEmail} onChange={(e) => setFormData(prev => ({ ...prev, messageEmail: e.target.value }))} type="email" required name="" id="email" placeholder='email@example.com' className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3 pl-4' />
                                         </div>
                                     </div>
                                     <div className='flex flex-col md:flex-row gap-4'>
                                         <div className='w-full flex flex-col gap-2'>
                                             <label htmlFor="name" className='text-gray-900 text-sm'>Telefon</label>
-                                            <input type="tel" value={phone} onChange={handlePhone} required name="" id="name" placeholder='+994 50 263 11 97' className={`w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 rounded-xl p-3 pl-4 outline-none ${error ? 'border-red-400 border' : 'border-blue-300 '}`} />
+                                            <input value={formData.messagePhoneNumber} onChange={(e) => setFormData(prev => ({ ...prev, messagePhoneNumber: e.target.value }))} type="tel" required name="" id="name" placeholder='+994 50 263 11 97' className={`w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 rounded-xl p-3 pl-4 outline-none ${error ? 'border-red-400 border' : 'border-blue-300 '}`} />
                                             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
                                         </div>
                                         <div className='w-full flex flex-col gap-2'>
                                             <label htmlFor='Mövzu' className='text-gray-900 text-sm'>Mövzu</label>
-                                            <select id="Mövzu" name="Mövzu" className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3.5 pl-4'>
+                                            <select value={formData.messageSubject} onChange={(e) => setFormData(prev => ({ ...prev, messageSubject: e.target.value }))} id="Mövzu" name="Mövzu" className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3.5 pl-4'>
                                                 <option value="seçin" selected>Mövzu seçin</option>
                                                 <option value="sual">Ümumi sual</option>
                                                 <option value="Biznes" >Biznes təklifi</option>
@@ -131,11 +157,11 @@ function ContactSection() {
                                     </div>
                                     <div className='mb-5'>
                                         <label htmlFor="Mesaj" className='text-gray-900 text-sm'>Mesajınız</label>
-                                        <textarea name="Mesaj" id="Mesaj" cols={30} rows={6} placeholder='Mesajınızı ətraflı yazın...' className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3 pl-4 my-1'></textarea>
+                                        <textarea value={formData.messageContent} onChange={(e) => setFormData(prev => ({ ...prev, messageContent: e.target.value }))} name="Mesaj" id="Mesaj" cols={30} rows={6} placeholder='Mesajınızı ətraflı yazın...' className='w-full border border-blue-300 bg-slate-50 focus:border-blue-500 focus:border-2 text-slate-700 outline-none rounded-xl p-3 pl-4 my-1'></textarea>
                                     </div>
                                 </div>
                                 <div className='w-full mt-auto'>
-                                    <button type='submit' className='w-full bg-gradient-to-r from-blue-900 to-green-800 py-3 lg:py-4 px-7 flex items-center justify-center text-md lg:text-lg text-white gap-2 rounded-lg cursor-pointer font-bold hover:scale-105 transition-all duration-500 hover:shadow-2xl'>
+                                    <button onClick={handleSubmit} type='button' className='w-full bg-gradient-to-r from-blue-900 to-green-800 py-3 lg:py-4 px-7 flex items-center justify-center text-md lg:text-lg text-white gap-2 rounded-lg cursor-pointer font-bold hover:scale-105 transition-all duration-500 hover:shadow-2xl'>
                                         <IoIosSend size={23} /><span>Göndər</span>
                                     </button>
                                 </div>

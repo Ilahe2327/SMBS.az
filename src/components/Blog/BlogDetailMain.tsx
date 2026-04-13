@@ -1,23 +1,19 @@
-import { getBlogByID } from '@/api/blogs'
-import type { Blogs } from '@/data/blogs'
+import { getBlogByID, getBlogModules } from '@/api/blogs'
 import { Check } from 'lucide-react'
-import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Skeleton } from '../ui/skeleton'
 import { motion } from 'framer-motion'
+import { useFetch } from '@/hooks/useFetch'
 
 function BlogDetailMain() {
-  const [loading, setLoading] = useState(false)
-  const [data, setData] = useState<Blogs | null>(null)
   const { id } = useParams()
   console.log(id)
-  useEffect(() => {
-    getBlogByID(Number(id)).then(res => setData(res ?? null))
-  }, [id])
+  const { data: modules, loading: modulLoading } = useFetch(() => getBlogModules(Number(id)))
+  const { data: blog, loading: blogLoading } = useFetch(() => getBlogByID(Number(id)))
   return (
     <div>
       {
-        loading ? (
+        blogLoading || modulLoading ? (
           <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-10 mb-20'>
             {/* Image */}
             <Skeleton className='w-full h-[60vh] rounded-2xl mb-10 mt-3' />
@@ -29,7 +25,7 @@ function BlogDetailMain() {
             </div>
 
             <div className='w-[90%] mx-auto flex flex-col gap-8'>
-              {Array.from({ length: data?.modules?.length || 3 }).map((_, i) => (
+              {Array.from({ length: modules?.length || 3 }).map((_, i) => (
                 <div key={i} className='flex flex-col gap-3'>
                   <Skeleton className='h-7 w-48' />         {/* modul title */}
                   <Skeleton className='h-4 w-full' />        {/* modul content */}
@@ -48,7 +44,7 @@ function BlogDetailMain() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }} className='w-full h-[60vh] flex items-center justify-start p-2 mb-10 mt-3'>
-              <img src={data?.image} alt="" className='w-full h-full object-cover rounded-2xl shadow-2xl' />
+              <img src={blog?.blogImage} alt="" className='w-full h-full object-cover rounded-2xl shadow-2xl' />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -56,8 +52,8 @@ function BlogDetailMain() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h1 className='w-full md:max-w-[70%] mx-auto text-2xl md:text-3xl text-gray-800 font-bold text-center'>{data?.title}</h1>
-              <p className='w-[90%] mx-auto italic bg-blue-50 p-5 border-l-4 text-md md:text-lg text-gray-800 border-blue-400 rounded-r-xl my-8'>{data?.description}</p>
+              <h1 className='w-full md:max-w-[70%] mx-auto text-2xl md:text-3xl text-gray-800 font-bold text-center'>{blog?.blogTitle}</h1>
+              <p className='w-[90%] mx-auto italic bg-blue-50 p-5 border-l-4 text-md md:text-lg text-gray-800 border-blue-400 rounded-r-xl my-8'>{blog?.blogDescription}</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -65,10 +61,10 @@ function BlogDetailMain() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
               className='w-[90%] mx-auto'>
-              {
-                data?.modules && data.modules.map((modul, index) => (
+              {/* {
+                modules && modules.map((modul, index) => (
                   <div key={index}>
-                    <h1 className='text-xl md:text-2xl font-bold my-3'>{modul.title}</h1>
+                    <h1 className='text-xl md:text-2xl font-bold my-3'>{modul?.title}</h1>
                     <p className='text-sm text-gray-700'>{modul.content}</p>
                     <ul className=' md:pl-6 my-3' style={{
                       listStyle: 'inherit'
@@ -91,13 +87,22 @@ function BlogDetailMain() {
 
                   </div>
                 ))
-              }
+              } */}
+
+              {modules && modules.map((modul, index) => (
+                <p key={index}>{modul?.blogModuleContent}</p>
+              ))}
+
               {
-                data?.result && (
-                  <div className='bg-green-50 p-6 border-l-4 border-green-400 my-5 rounded-r-xl'>
+
+                blog?.result !=='-' ? (
+                  <div className={`bg-green-50 p-6 border-l-4 border-green-400 my-5 rounded-r-xl`}>
                     <b className='text-green-700 text-xl mb-3 block'>Nəticə : </b>
-                    <p className='text-gray-600 text-md'>{data?.result}</p>
+                    <p className='text-gray-600 text-md'>{blog?.result}</p>
                   </div>
+
+                ) : (
+                  <></>
                 )
               }
             </motion.div>

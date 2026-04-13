@@ -1,16 +1,25 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+import { usePost } from '@/hooks/usePost'
+import { postApplymnets } from '@/api/applyments'
+import type { Applyments, ProgramDownloading } from '@/types'
 
 function SupportSection() {
-    const [phone, setPhone] = useState<string>('')
     const [error, setError] = useState<string>('')
-    const handlePhone = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value.replace(/[^0-9+]/g, '')
-        setPhone(value)
-        if (value.length < 7 || value.length > 15) {
+    const [formData, setFormData] = useState<Applyments>({
+        nameAndSurname: '',
+        phoneNumber: '',
+        email: '',
+        trainingName: '',
+        type: 0
+    })
+    const { submit, loading, success } = usePost(postApplymnets)
+    const handleSubmit = () => {
+        if (formData.phoneNumber.length < 7 || formData.phoneNumber.length > 15) {
             setError('Telefon nömrəsi yalnız rəqəmlərdən ibarət olmalıdır (7-15 rəqəm)')
         } else {
             setError('')
+            submit(formData)
         }
     }
     return (
@@ -45,12 +54,12 @@ function SupportSection() {
                     <form className="w-full  bg-white p-6 sm:p-8 rounded-2xl shadow-lg space-y-6">
                         <div className="flex flex-col">
                             <label className="text-gray-700 font-medium mb-1">Ad və soyad</label>
-                            <input type="text" placeholder="Adınızı daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                            <input value={formData.nameAndSurname} onChange={(e) => setFormData((prev: any) => ({ ...prev, nameAndSurname: e.target.value }))} type="text" placeholder="Adınızı daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500" />
                         </div>
 
                         <div className="flex flex-col">
                             <label className="text-gray-700 font-medium mb-1">Telefon nömrəsi</label>
-                            <input onChange={handlePhone} type="tel" value={phone} placeholder="Telefon nömrənizi daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"></input>
+                            <input value={formData.phoneNumber} onChange={(e) => setFormData((prev: any) => ({ ...prev, phoneNumber: e.target.value }))} type="tel" placeholder="Telefon nömrənizi daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"></input>
                             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
                         </div>
 
@@ -58,11 +67,13 @@ function SupportSection() {
                             <label className="text-gray-700 font-medium mb-2">Müraciət formanız</label>
                             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
                                 <label className="flex items-center gap-2">
-                                    <input type="radio" name="type" value="fərdi" className="accent-blue-500"></input>
+                                    <input value="0"
+                                        onChange={() => setFormData((prev: any) => ({ ...prev, type: 0 }))} type="radio" name="type" className="accent-blue-500"></input>
                                     Fərdi
                                 </label>
                                 <label className="flex items-center gap-2">
-                                    <input type="radio" name="type" value="korporativ" className="accent-blue-500"></input>
+                                    <input value="01"
+                                        onChange={() => setFormData((prev: any) => ({ ...prev, type: 1 }))} type="radio" name="type" className="accent-blue-500"></input>
                                     Korporativ
                                 </label>
                             </div>
@@ -70,12 +81,12 @@ function SupportSection() {
 
                         <div className="flex flex-col">
                             <label className="text-gray-700 font-medium mb-1">Emaili daxil edin</label>
-                            <input type="email" placeholder="Emailinizi daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"></input>
+                            <input value={formData.email} onChange={(e) => setFormData((prev: any) => ({ ...prev, email: e.target.value }))} type="email" placeholder="Emailinizi daxil edin" className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"></input>
                         </div>
 
                         <div className="flex flex-col">
                             <label className="text-gray-700 font-medium mb-1">Müraciət etmək istədiyiniz təlim və ya xidmət *</label>
-                            <select className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <select value={formData.trainingName} onChange={(e) => setFormData((prev: any) => ({ ...prev, trainingName: e.target.value }))} className="border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <option value="">Seçin</option>
                                 <option value="Vergi uçotu(Vergi məcəlləsi)">
                                     Vergi uçotu(Vergi məcəlləsi)
@@ -91,7 +102,7 @@ function SupportSection() {
                             </select>
                         </div>
 
-                        <button type='submit' className='w-full bg-gradient-to-br from-blue-800 to-green-600 py-3 px-7 flex items-center justify-center text-md text-white gap-2 rounded-lg cursor-pointer font-bold hover:scale-105 transition-all duration-500 hover:shadow-2xl'>
+                        <button onClick={handleSubmit} type='button' className='w-full bg-gradient-to-br from-blue-800 to-green-600 py-3 px-7 flex items-center justify-center text-md text-white gap-2 rounded-lg cursor-pointer font-bold hover:scale-105 transition-all duration-500 hover:shadow-2xl'>
                             <span>Müraciət edin</span>
                         </button>
                     </form>

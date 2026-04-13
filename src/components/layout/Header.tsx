@@ -14,11 +14,11 @@ function Header() {
                 <div className='max-w-7xl mx-auto flex justify-between items-center  px-6 py-3 ' >
                     {/* first div */}
                     <div className='flex gap-3 text-white'>
-                        <a href="https://www.facebook.com/smbusinessschool/" className='bg-[rgba(255,255,255,0.06)] p-2 py-4 rounded-full transition-all duration-200 ease-in-out'>
+                        <a href="https://www.facebook.com/smbusinessschool/" target="_blank" className='bg-[rgba(255,255,255,0.06)] p-2 py-4 rounded-full transition-all duration-200 ease-in-out'>
                             <FaFacebookF size={16} className='text-blue-500  hover:text-blue-300 hover:scale-110  duration-700' />
                         </a>
-                        <a href="https://www.facebook.com/smbusinessschool/" className='bg-[rgba(255,255,255,0.06)] p-2 py-4 rounded-full transition-all duration-200 ease-in-out'><BsInstagram size={16} className='text-pink-500 hover:text-pink-300 hover:scale-110 duration-700' /></a>
-                        <a href="https://www.linkedin.com/showcase/smbusinessschool/" className='bg-[rgba(255,255,255,0.06)] p-2 py-4 rounded-full transition-all duration-200 ease-in-out'><FaLinkedinIn size={16} className='text-blue-500 text-sm hover:text-blue-300 hover:scale-110  duration-700' /> </a>
+                        <a href="https://www.facebook.com/smbusinessschool/" target='_blank' className='bg-[rgba(255,255,255,0.06)] p-2 py-4 rounded-full transition-all duration-200 ease-in-out'><BsInstagram size={16} className='text-pink-500 hover:text-pink-300 hover:scale-110 duration-700' /></a>
+                        <a href="https://www.linkedin.com/showcase/smbusinessschool/" target='_blank' className='bg-[rgba(255,255,255,0.06)] p-2 py-4 rounded-full transition-all duration-200 ease-in-out'><FaLinkedinIn size={16} className='text-blue-500 text-sm hover:text-blue-300 hover:scale-110  duration-700' /> </a>
                     </div>
                     <div className='hidden sm:flex gap-10 text-white text-sm space-x-6'>
                         <div className='flex gap-2 items-center'>

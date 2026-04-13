@@ -1,19 +1,32 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+import { postProgramDownloading } from '@/api/programDownloading'
+import type { ProgramDownloading } from '@/types'
+import { usePost } from '@/hooks/usePost'
 
 function BrochureSection() {
-    const [phone, setPhone] = useState<string>('')
     const [error, setError] = useState<string>('')
-    const handlePhone = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value.replace(/[^0-9+]/g, '')
-        setPhone(value)
 
-        if (value.length < 7 || value.length > 15) {
+    const [formData, setFormData] = useState<ProgramDownloading>({
+        programDownloadingName: '',
+        programDownloadingSurname: '',
+        programDownloadingEmail: '',
+        programDownloadingBrochureTitle: '',
+        programDownloadingPhoneNumber: ''
+    })
+    const { submit, loading, success } = usePost(postProgramDownloading)
+    const handleSubmit = () => {
+        console.log('handleSubmit işlədi')
+        if (formData.programDownloadingPhoneNumber.length < 7 || formData.programDownloadingPhoneNumber.length > 15) {
             setError('Telefon nömrəsi yalnız rəqəmlərdən ibarət olmalıdır (7-15 rəqəm)')
         } else {
             setError('')
+            submit(formData)
         }
+
     }
+
+
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto my-20'>
             <motion.div
@@ -35,28 +48,28 @@ function BrochureSection() {
                     <form action="" className='w-full flex flex-col gap-5'>
                         <div className='flex flex-col gap-2'>
                             <label htmlFor="name" className='text-gray-900'>Adınız</label>
-                            <input type="text" required name="" id="name" placeholder='Adınızı daxil edin' className='w-full border border-gray-300 border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2' />
+                            <input value={formData.programDownloadingName} onChange={(e) => setFormData(prev => ({ ...prev, programDownloadingName: e.target.value }))} type="text" required name="" id="name" placeholder='Adınızı daxil edin' className='w-full border border-gray-300 border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2' />
                         </div>
                         <div className='flex flex-col gap-2'>
                             <label htmlFor="lastname" className='text-gray-900'>Soyadınız</label>
-                            <input type="text" required name="" id="lastname" placeholder='Soyadınızı daxil edin' className='w-full border border-gray-300 border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2' />
+                            <input value={formData.programDownloadingSurname} onChange={(e) => setFormData(prev => ({ ...prev, programDownloadingSurname: e.target.value }))} type="text" required name="" id="lastname" placeholder='Soyadınızı daxil edin' className='w-full border border-gray-300 border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2' />
                         </div>
                         <div className='flex flex-col gap-2'>
                             <label htmlFor="email" className='text-gray-900'>E-poçt (Email)</label>
-                            <input type="email" required name="" id="email" placeholder='E-poçtunuzu daxil edin' className='w-full border border-gray-300 border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2' />
+                            <input value={formData.programDownloadingEmail} onChange={(e) => setFormData(prev => ({ ...prev, programDownloadingEmail: e.target.value }))} type="email" required name="" id="email" placeholder='E-poçtunuzu daxil edin' className='w-full border border-gray-300 border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2' />
                         </div>
                         <div className='flex flex-col gap-2'>
                             <label htmlFor="name" className='text-gray-900'>Broşurun adı</label>
-                            <input type="text" required name="" id="name" placeholder='Adınızı daxil edin' className='w-full border border-gray-300 border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2' />
+                            <input value={formData.programDownloadingBrochureTitle} onChange={(e) => setFormData(prev => ({ ...prev, programDownloadingBrochureTitle: e.target.value }))} type="text" required name="" id="name" placeholder='Adınızı daxil edin' className='w-full border border-gray-300 border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2' />
                         </div>
                         <div className='flex flex-col gap-2'>
                             <label htmlFor="name" className='text-gray-900'>Telefon nömrəsi
                             </label>
-                            <input type="tel" value={phone} onChange={handlePhone} required name="" id="name" placeholder='Telefon nömrənizi daxil edin' className={`w-full border border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2 ${error ? 'border-red-400 border' : 'border-gray-300 '}`} />
+                            <input value={formData.programDownloadingPhoneNumber} onChange={(e) => setFormData(prev => ({ ...prev, programDownloadingPhoneNumber: e.target.value }))} type="tel" required name="" id="name" placeholder='Telefon nömrənizi daxil edin' className={`w-full border border-gray-300 focus:border-blue-500 focus:border-2 outline-none rounded-md p-2 ${error ? 'border-red-400 border' : 'border-gray-300 '}`} />
                             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
                         </div>
                         <div>
-                            <button type='submit' className='bg-gradient-to-br from-blue-800 to-green-600 py-3 px-6 flex items-center justify-center text-[15px] font-semibold text-white gap-2 rounded-lg cursor-pointer hover:scale-105 transition-all duration-500 hover:shadow-blue-200 hover:shadow-xl'>
+                            <button onClick={handleSubmit} type='button' className='bg-gradient-to-br from-blue-800 to-green-600 py-3 px-6 flex items-center justify-center text-[15px] font-semibold text-white gap-2 rounded-lg cursor-pointer hover:scale-105 transition-all duration-500 hover:shadow-blue-200 hover:shadow-xl'>
                                 <span>Göndər</span>
                             </button>
                         </div>

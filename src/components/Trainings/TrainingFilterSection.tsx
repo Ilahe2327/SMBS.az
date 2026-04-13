@@ -8,35 +8,35 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
-function TrainingFilterSection() {
-    const [selectedFilters, setSelectedFilters] = useState({
+import { getTrainings } from '@/api/trainings';
+import { useFetch } from '@/hooks/useFetch';
+import type { Filters } from '@/pages/Trainings';
+
+interface setSelectedFiltersProps {
+    setSelectedFilters: (filters: Filters) => void
+}
+
+function TrainingFilterSection({ setSelectedFilters }: setSelectedFiltersProps) {
+
+    const { data } = useFetch(getTrainings)
+    const uniqueDurations = [...new Set(data?.map(item => item.trainingDuration))];
+
+    const [tempFilters, setTempFilters] = useState({
         programName: '',
         duration: '',
         format: '',
         price: ''
     })
+
+    // buttona klikdə əsl filterə ver
     const handleFilter = () => {
-        console.log(selectedFilters)
+        setSelectedFilters(tempFilters)
     }
 
     const handleReset = () => {
+        setTempFilters({ programName: '', duration: '', format: '', price: '' })
         setSelectedFilters({ programName: '', duration: '', format: '', price: '' })
     }
-    const programNames = [
-        { value: "vergi-ucotu", label: "Vergi uçotu(Vergi məcəlləsi)" },
-        { value: "vergi-beyannameleri", label: "Vergi bəyannamələri" },
-        { value: "emeliyyatci-muhasib", label: "Əməliyyatçı mühasib-1C proqramı" },
-        { value: "insan-resurslari", label: "İnsan Resursları(HR) və əməkhaqqı" },
-        { value: "emekhaqqı-telimleri", label: "Əməkhaqqı təlimləri" },
-    ]
-
-    const durations = [
-        { value: "1-ay", label: "1 ay" },
-        { value: "6-hefte", label: "6 həftə" },
-        { value: "2-ay", label: "2 ay" },
-        { value: "3-ay", label: "3 ay" },
-        { value: "6-ay", label: "6 ay" },
-    ]
 
     const formats = [
         { value: "eyani", label: "Əyani" },
@@ -61,16 +61,6 @@ function TrainingFilterSection() {
             <div className='pt-15'>
                 <Breadcrumb />
             </div>
-            <div className='mt-10'>
-                <button className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 text-white font-semibold font-heading shadow-lg hover:opacity-90 transition-all duration-300 cursor-pointer">
-                    <FaFilter size={18} className='text-white' />
-                    Filterləri göstər
-                </button>
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <p className="font-medium text-slate-700">Seçilmiş filterlər:</p>
-                    <div id="filtersSection" className="flex flex-wrap gap-2 bg-gray-50 border border-slate-200 p-3 rounded-xl shadow-sm min-h-[40px] items-center"><p>Heç bir filtr seçilməyib.</p></div>
-                </div>
-            </div>
             <div className='flex flex-col gap-6 mt-15 items-center justify-center'>
                 <h1 className='text-xl sm:text-3xl lg:text-4xl font-semibold text-gray-800'>Öz proqramını tap </h1>
                 <p className='text-lg lg:text-xl text-gray-500 w-full sm:w-[50%] mx-auto text-center'>Sizə ən uyğun təlim proqramını tapmaq üçün filtrlərə uyğun seçim edin</p>
@@ -79,14 +69,14 @@ function TrainingFilterSection() {
                 <div className='w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  items-center justify-between gap-10 '>
                     <div>
                         <p className='text-[13px] text-gray-700 font-bold mb-3 px-2'>Proqramın adı</p>
-                        <Select onValueChange={(val) => setSelectedFilters(prev => ({ ...prev, programName: val }))}>
+                        <Select value={tempFilters.programName} onValueChange={(val) => setTempFilters(prev => ({ ...prev, programName: val }))}>
                             <SelectTrigger className="w-full bg-gray-100 border-gray-200 p-5">
-                                <SelectValue placeholder="Vergi uçotu(Vergi məcəlləsi)" />
+                                <SelectValue placeholder="Seçin" />
                             </SelectTrigger>
                             <SelectContent className='mt-10'>
-                                {programNames.map(item => (
-                                    <SelectItem key={item.value} value={item.value} className="w-full px-5 py-2 border-gray-200 ">
-                                        {item.label}
+                                {data?.map(item => (
+                                    <SelectItem key={item.trainingId} value={item.trainingTitle} className="w-full px-5 py-2 border-gray-200 ">
+                                        {item.trainingTitle}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -94,22 +84,24 @@ function TrainingFilterSection() {
                     </div>
                     <div>
                         <p className='text-[13px] text-gray-700 font-bold mb-3 px-2'>Proqramın müddəti</p>
-                        <Select onValueChange={(val) => setSelectedFilters(prev => ({ ...prev, durations: val }))}>
+                        <Select value={tempFilters.duration} onValueChange={(val) => setTempFilters(prev => ({ ...prev, durations: val }))}>
                             <SelectTrigger className="w-full bg-gray-100 border-gray-200 p-5">
                                 <SelectValue placeholder="Seçin" />
                             </SelectTrigger>
                             <SelectContent className='mt-10'>
-                                {durations.map(item => (
-                                    <SelectItem key={item.value} value={item.value} className="w-full px-5 py-2 border-gray-200 ">
-                                        {item.label}
-                                    </SelectItem>
-                                ))}
+                                {
+                                    uniqueDurations.map((duration, index) => (
+                                        <SelectItem key={index} value={duration} className="w-full px-5 py-2 border-gray-200 ">
+                                            <div>{duration}</div>
+                                        </SelectItem>
+                                    ))
+                                }
                             </SelectContent>
                         </Select>
                     </div>
                     <div>
                         <p className='text-[13px] text-gray-700 font-bold mb-3 px-2'>Proqramın forması</p>
-                        <Select onValueChange={(val) => setSelectedFilters(prev => ({ ...prev, formats: val }))}>
+                        <Select value={tempFilters.format} onValueChange={(val) => setTempFilters(prev => ({ ...prev, formats: val }))}>
                             <SelectTrigger className="w-full bg-gray-100 border-gray-200 p-5">
                                 <SelectValue placeholder="Seçin" />
                             </SelectTrigger>
@@ -124,7 +116,7 @@ function TrainingFilterSection() {
                     </div>
                     <div>
                         <p className='text-[13px] text-gray-700 font-bold mb-3 px-2'>Proqramın qiyməti (AZN)</p>
-                        <Select onValueChange={(val) => setSelectedFilters(prev => ({ ...prev, prices: val }))}>
+                        <Select value={tempFilters.price} onValueChange={(val) => setTempFilters(prev => ({ ...prev, prices: val }))}>
                             <SelectTrigger className="w-full bg-gray-100 border-gray-200 p-5">
                                 <SelectValue placeholder="Seçin" />
                             </SelectTrigger>

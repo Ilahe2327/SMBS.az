@@ -1,6 +1,5 @@
 import { getTrainingsById } from '@/api/trainings'
 import { Calendar, Clock } from 'lucide-react'
-import { useEffect, useState } from 'react'
 import { HiOutlineLocationMarker } from "react-icons/hi";
 import { HiOutlineBriefcase } from "react-icons/hi";
 import { Link, useParams } from 'react-router-dom'
@@ -8,17 +7,11 @@ import { HiOutlineDocumentText } from "react-icons/hi";
 import { IoLanguage } from "react-icons/io5";
 import { MdPersonOutline } from "react-icons/md";
 import { PiUsersThreeBold } from "react-icons/pi";
-import type { Training } from '@/types';
 import { Skeleton } from '../ui/skeleton';
 import { useFetch } from '@/hooks/useFetch';
 function TrainingDetailCom() {
-    // const [loading, setLoading] = useState(false)
-    // const [data, setData] = useState<Training | null>(null)
     const { id } = useParams()
-    // useEffect(() => {
-    //     getTrainingsById(Number(id)).then(res => setData(res ?? null))
-    // }, [id])
-      const { data, error, loading } = useFetch(() => getTrainingsById(Number(id)))
+    const { data, loading } = useFetch(() => getTrainingsById(Number(id)))
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto'>
             {
@@ -51,7 +44,10 @@ function TrainingDetailCom() {
                 ) :
                     (
                         <div className='mt-20'>
-                            <div className='bg-gradient-to-r from-blue-700 to-green-700 text-white text-sm lg:text-md font-bold w-36 p-2  text-center rounded-full'>{data?.category}</div>
+                            <div className='bg-gradient-to-r from-blue-700 to-green-700 text-white text-sm lg:text-md font-bold w-36 p-2  text-center rounded-full'>
+                                {/* {data?.category} */}
+                                Category
+                            </div>
                             <div className='mt-8'>
                                 <h1 className='text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-semibold font-sanfrancisco text-gray-800'>{data?.trainingTitle}</h1>
                                 <p className='text-gray-500 text-lg md:text-xl my-5.5'>{data?.trainingDescription}</p>
@@ -110,11 +106,11 @@ function TrainingDetailCom() {
                                             fontWeight: '700'
                                         }}><MdPersonOutline className='text-purple-600' /> Müəllim</h2>
                                             <div className='flex gap-5 mt-7'>
-                                                <div className='p-5 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-2xl font-bold text-white rounded-full'>{data?.nameTitle}</div>
+                                                {/* <div className='p-5 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-2xl font-bold text-white rounded-full'>{data?.nameTitle}</div>
                                                 <div className='flex flex-col gap-1 justify-center '>
-                                                    <h2 className='text-2xl font-bold'>{data?.teacher}</h2>
+                                                    <h2 className='text-2xl font-bold'>{data?.trainingTeacher}</h2>
                                                     <p className='text-lg text-gray-800'>{data?.tecrube}</p>
-                                                </div>
+                                                </div> */}
                                             </div>
                                         </div>
                                     </div>
@@ -127,7 +123,7 @@ function TrainingDetailCom() {
                                     <hr />
                                     <div className='w-full flex flex-col gap-4'>
                                         <h2 className='text-xl font-bold flex gap-2'><HiOutlineBriefcase size={24} color='green' /> {data?.trainingWorkOpportunity ? "İş imkanı" : "Sertifikat"}</h2>
-                                        <p className={`p-2 rounded text-lg text-gray-600 ${data?.trainingWorkOpportunity ? 'bg-green-50' : 'bg-amber-50'}`}>{data?.trainingWorkOpportunity ?? data?.sertifikat}</p>
+                                        <p className={`p-2 rounded text-lg text-gray-600 ${data?.trainingWorkOpportunity ? 'bg-green-50' : 'bg-amber-50'}`}>{data?.trainingWorkOpportunity ?? data?.trainingTeacherCertificate}</p>
                                     </div>
                                     <hr />
                                     <div className='flex flex-col gap-4'>

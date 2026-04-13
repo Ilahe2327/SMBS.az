@@ -21,7 +21,8 @@ function TrainingsSection() {
     // useEffect(() => {
     //     getFeaturedTrainings().then(res => setData(res ?? null))
     // }, [])
-    const {data,error,loading} = useFetch(getFeaturedTrainings)
+    const { data, error, loading } = useFetch(getFeaturedTrainings)
+    console.log(data)
     return (
         <div className='w-[100%] max-w-[1280px] px-6 mx-auto mt-10 flex flex-col '>
 

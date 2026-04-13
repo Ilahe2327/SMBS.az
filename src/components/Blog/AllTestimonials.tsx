@@ -60,8 +60,8 @@ function AllTestimonials() {
                             </Card>
                         ))
                     ) : (
-                        data && data.map((d,index) => (
-                            <Link to={`/BlogDetail/${data.id}`} key={index}>
+                        data && data.map((d, index) => (
+                            <Link to={`/BlogDetail/${d.blogId}`} key={index}>
                                 <Card className="relative h-[480px] mx-auto w-full max-w-sm pt-0 border-t-0 border-[rgba(241,241,241,0.2)] shadow-lg group transition-all hover:-translate-y-2 duration-1000 hover:shadow-[0_18px_20px_rgba(0,0,0,0.2)]">
                                     <img
                                         src={d.blogImage}
@@ -80,7 +80,7 @@ function AllTestimonials() {
                                                 <span className='mr-3 ml-1 flex items-center gap-2'><Calendar size={16} /> 2026 M03 23</span>
                                                 <span className='mr-3 ml-1 flex items-center gap-2'> <Clock size={16} /> 10 dəqiqə oxu</span>
                                             </div>
-                                            <Link to={`/BlogDetail/${data.id}`}>
+                                            <Link to={`/BlogDetail/${d.blogId}`}>
                                                 <button className='py-2 px-3 flex items-center mt-auto justify-center text-sm text-black/70 gap-2 shadow rounded-lg border cursor-pointer hover:bg-blue-600 hover:text-white'>
                                                     <span>Oxu </span><ChevronRight size={18} />
                                                 </button>
